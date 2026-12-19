@@ -3,27 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Калькулятор розкрою фанери — MyFactory</title>
+<title>Калькулятор розкрою фанери — MyFactory Tools</title>
 <meta name="description" content="Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор розкрою фанери","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}
-</script>
 <style>
-body{font-family:system-ui,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#0f172a;color:#e2e8f0;line-height:1.5}
-a{color:#38bdf8} button{background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
-input,textarea,select{background:#1e293b;color:#fff;border:1px solid #334155;padding:8px;border-radius:6px;width:100%;box-sizing:border-box;margin:4px 0}
-.ad-slot{min-height:90px;border:1px dashed #475569;display:flex;align-items:center;justify-content:center;margin:16px 0;color:#64748b}
-main{background:#1e293b;padding:16px;border-radius:12px;margin:16px 0}
+:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.nav a{margin-left:14px;font-size:.95rem}
+h1{font-size:1.8rem;margin:8px 0 10px}
+p.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+.tool-card:hover{border-color:var(--accent)}
+.tool-card h3{margin:0 0 8px;font-size:1.15rem}
+.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.btn,.tool-card .btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem;text-align:center}
+.btn:hover{background:#1d4ed8;text-decoration:none}
+.btn.secondary{background:#334155}.btn.secondary:hover{background:#475569}
+label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.88rem;max-height:300px;overflow:auto}
+.stat{font-size:1.7rem;font-weight:800;color:var(--ok)}
+.ad-slot{margin-top:28px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:#64748b;font-size:.85rem}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+canvas{max-width:100%;background:#0f172a;border:1px solid var(--border);border-radius:10px;margin-top:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav><a href="../index.html">← На головну</a> | <a href="../dashboard.html">Панель</a></nav>
-<h1>Калькулятор розкрою фанери</h1>
-<p>Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.</p>
-<div class="ad-slot">Рекламний блок (AdSense / партнерки)</div>
-<main><h2>Калькулятор розкрою фанери</h2><p>Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.</p><p>Не вдалося згенерувати: timed out</p><script>console.log('err')</script></main>
-<footer style="margin-top:40px;font-size:.85rem">
-<a href="../privacy.html">Політика конфіденційності</a> | <a href="../about.html">Про сайт</a>
-</footer>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">♟ MyFactory Tools</a>
+    <nav class="nav">
+      <a href="../index.html">Головна</a>
+      <a href="../dashboard.html">Панель</a>
+    </nav>
+  </header>
+  <h1>Калькулятор розкрою фанери / плит</h1>
+<p class="lead">Вкажи розмір листа та список деталей — отримай кількість листів і схему розкладки.</p>
+<div class="card">
+  <div class="row">
+    <div><label>Ширина листа (мм)</label><input id="sw" type="number" value="2440"></div>
+    <div><label>Висота листа (мм)</label><input id="sh" type="number" value="1220"></div>
+  </div>
+  <label>Деталі (формат: ширина x висота x кількість, кожна з нового рядка)</label>
+  <textarea id="parts">600x400x4
+400x300x6
+800x500x2</textarea>
+  <div style="margin-top:12px"><button class="btn" onclick="calc()">Розрахувати</button></div>
+  <div class="result" id="summary"></div>
+  <canvas id="cv" width="800" height="420" style="display:none"></canvas>
+</div>
+<script>
+function calc(){
+  const SW=+document.getElementById('sw').value, SH=+document.getElementById('sh').value;
+  const raw=document.getElementById('parts').value.trim();
+  if(!SW||!SH||!raw){alert('Заповніть розміри та деталі');return;}
+  let parts=[];
+  raw.split(/\n/).forEach(l=>{
+    const m=l.trim().match(/^(\d+)\s*[xх*]\s*(\d+)\s*[xх*]\s*(\d+)$/i);
+    if(m){
+      const w=+m[1], h=+m[2], q=+m[3];
+      for(let i=0;i<q;i++) parts.push({w,h});
+    }
+  });
+  if(!parts.length){document.getElementById('summary').textContent='Не вдалося розпізнати деталі. Формат: 600x400x4';return;}
+  parts.sort((a,b)=>(b.h-a.h)||(b.w-a.w));
+  const sheets=[];
+  parts.forEach(p=>{
+    let placed=false;
+    for(const s of sheets){
+      // проста полична укладка (shelf)
+      for(const sh of s.shelves){
+        if(p.h<=sh.h && sh.used+p.w<=SW){
+          sh.items.push({w:p.w,h:p.h,x:sh.used,y:sh.y});
+          sh.used+=p.w; placed=true; break;
+        }
+      }
+      if(!placed && s.top+p.h<=SH){
+        const sh={y:s.top,h:p.h,used:p.w,items:[{w:p.w,h:p.h,x:0,y:s.top}]};
+        s.shelves.push(sh); s.top+=p.h; placed=true;
+      }
+      if(placed) break;
+    }
+    if(!placed){
+      const sh={y:0,h:p.h,used:p.w,items:[{w:p.w,h:p.h,x:0,y:0}]};
+      sheets.push({shelves:[sh],top:p.h});
+    }
+  });
+  const totalArea=parts.reduce((a,p)=>a+p.w*p.h,0);
+  const usedArea=sheets.length*SW*SH;
+  const util=((totalArea/usedArea)*100).toFixed(1);
+  document.getElementById('summary').textContent=
+    `Деталей: ${parts.length}\nПотрібно листів: ${sheets.length}\nВикористання матеріалу: ${util}%`;
+  draw(sheets, SW, SH);
+}
+function draw(sheets, SW, SH){
+  const cv=document.getElementById('cv'); cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  const cols=Math.min(sheets.length,2), rows=Math.ceil(sheets.length/cols);
+  const pad=20, cw=Math.floor((cv.width-pad*(cols+1))/cols), ch=Math.floor((cv.height-pad*(rows+1))/rows);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const sx=cw/SW, sy=ch/SH;
+  sheets.forEach((s,idx)=>{
+    const ox=pad+(idx%cols)*(cw+pad), oy=pad+Math.floor(idx/cols)*(ch+pad);
+    ctx.strokeStyle='#475569'; ctx.lineWidth=2; ctx.strokeRect(ox,oy,cw,ch);
+    ctx.fillStyle='#94a3b8'; ctx.font='12px sans-serif'; ctx.fillText('Лист '+(idx+1), ox+4, oy-5);
+    const colsArr=['#38bdf8','#22c55e','#f59e0b','#a855f7','#ef4444'];
+    let ci=0;
+    s.shelves.forEach(sh=>{
+      sh.items.forEach(it=>{
+        ctx.fillStyle=colsArr[ci++%colsArr.length]+'55';
+        ctx.strokeStyle=colsArr[ci%colsArr.length];
+        ctx.fillRect(ox+it.x*sx, oy+it.y*sy, it.w*sx, it.h*sy);
+        ctx.strokeRect(ox+it.x*sx, oy+it.y*sy, it.w*sx, it.h*sy);
+        ctx.fillStyle='#e2e8f0'; ctx.font='11px sans-serif';
+        ctx.fillText(`${it.w}×${it.h}`, ox+it.x*sx+4, oy+it.y*sy+15);
+      });
+    });
+  });
+}
+</script>
+  <div class="ad-slot">Рекламне місце (AdSense / партнерські посилання — додамо після запуску трафіку)</div>
+  <footer>
+    <span>© 2026 MyFactory Tools</span>
+    <span><a href="../privacy.html">Конфіденційність</a> · <a href="../about.html">Про сайт</a></span>
+  </footer>
+</div>
 </body>
 </html>

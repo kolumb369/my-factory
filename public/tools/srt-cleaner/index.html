@@ -3,66 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Очищувач субтитрів SRT — MyFactory</title>
+<title>Очищувач субтитрів SRT — MyFactory Tools</title>
 <meta name="description" content="Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Очищувач субтитрів SRT","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}
-</script>
 <style>
-body{font-family:system-ui,Arial,sans-serif;max-width:860px;margin:0 auto;padding:20px;background:#0f172a;color:#e2e8f0;line-height:1.5}
-a{color:#38bdf8} button{background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
-input,textarea,select{background:#1e293b;color:#fff;border:1px solid #334155;padding:8px;border-radius:6px;width:100%;box-sizing:border-box;margin:4px 0}
-.ad-slot{min-height:90px;border:1px dashed #475569;display:flex;align-items:center;justify-content:center;margin:16px 0;color:#64748b}
-main{background:#1e293b;padding:16px;border-radius:12px;margin:16px 0}
+:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.nav a{margin-left:14px;font-size:.95rem}
+h1{font-size:1.8rem;margin:8px 0 10px}
+p.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+.tool-card:hover{border-color:var(--accent)}
+.tool-card h3{margin:0 0 8px;font-size:1.15rem}
+.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.btn,.tool-card .btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem;text-align:center}
+.btn:hover{background:#1d4ed8;text-decoration:none}
+.btn.secondary{background:#334155}.btn.secondary:hover{background:#475569}
+label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.88rem;max-height:300px;overflow:auto}
+.stat{font-size:1.7rem;font-weight:800;color:var(--ok)}
+.ad-slot{margin-top:28px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:#64748b;font-size:.85rem}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+canvas{max-width:100%;background:#0f172a;border:1px solid var(--border);border-radius:10px;margin-top:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav><a href="../index.html">← На головну</a> | <a href="../dashboard.html">Панель</a></nav>
-<h1>Очищувач субтитрів SRT</h1>
-<p>Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.</p>
-<div class="ad-slot">Рекламний блок (AdSense / партнерки)</div>
-
-    <main>
-        <h1>Серверний редактор .srt</h1>
-        <input type="file" class="file-input" id="srt-file">
-        <button class="clear-button" id="clear-button">Завантажити очищений .srt</button>
-        <div id="output"></div>
-    </main>
-
-    <script>
-        document.getElementById('srt-file').addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const srtContent = e.target.result;
-                    const cleanedSrtContent = cleanSrt(srtContent);
-                    document.getElementById('output').innerText = cleanedSrtContent;
-                };
-                reader.readAsText(file);
-            }
-        });
-
-        document.getElementById('clear-button').addEventListener('click', function() {
-            document.getElementById('output').innerText = '';
-        });
-
-        function cleanSrt(srtContent) {
-            // Очистка тегів <i>, <b>, <font>
-            const cleanedContent = srtContent.replace(/<i[^>]*>.*?<\/i>/g, '').replace(/<b[^>]*>.*?<\/b>/g, '').replace(/<font[^>]*>.*?<\/font>/g, '');
-
-            // Порожніх блоків
-            cleanedContent = cleanedContent.replace(/(\r\n|\n|\r)/g, '');
-
-            // Зайвих пробілів
-            cleanedContent = cleanedContent.replace(/\s+/g, ' ');
-
-            return cleanedContent;
-        }
-    </script>
-
-<footer style="margin-top:40px;font-size:.85rem">
-<a href="../privacy.html">Політика конфіденційності</a> | <a href="../about.html">Про сайт</a>
-</footer>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">♟ MyFactory Tools</a>
+    <nav class="nav">
+      <a href="../index.html">Головна</a>
+      <a href="../dashboard.html">Панель</a>
+    </nav>
+  </header>
+  <h1>Очищувач субтитрів SRT</h1>
+<p class="lead">Видаляє HTML-теги, зайві пробіли та порожні блоки з файлу субтитрів .srt.</p>
+<div class="card">
+  <label>Файл .srt</label>
+  <input type="file" id="file" accept=".srt,text/plain">
+  <label>Або встав текст SRT</label>
+  <textarea id="input" placeholder="1&#10;00:00:01,000 --> 00:00:03,000&#10;<i>Привіт, світ!</i>"></textarea>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="clean()">Очистити</button>
+    <button class="btn secondary" onclick="copyOut()">Копіювати</button>
+    <button class="btn secondary" onclick="downloadOut()">Завантажити .srt</button>
+  </div>
+  <label>Очищений результат</label>
+  <pre class="result" id="out">Тут з’явиться чистий SRT…</pre>
+</div>
+<script>
+function clean(){
+  let t=document.getElementById('input').value;
+  if(!t.trim()){document.getElementById('out').textContent='Порожній ввід';return;}
+  t=t.replace(/<[^>]+>/g,'');
+  t=t.replace(/\{\\[^}]+\\}/g,'');
+  const blocks=t.split(/\r?\n\s*\r?\n+/).map(b=>{
+    const lines=b.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim());
+    return lines.join('\n').trim();
+  }).filter(b=>b.length>0);
+  document.getElementById('out').textContent=blocks.join('\n\n')+'\n';
+}
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{document.getElementById('input').value=r.result; clean();};
+  r.readAsText(f,'utf-8');
+});
+function copyOut(){navigator.clipboard?.writeText(document.getElementById('out').textContent);alert('Скопійовано!');}
+function downloadOut(){
+  const blob=new Blob([document.getElementById('out').textContent],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cleaned.srt'; a.click();
+}
+</script>
+  <div class="ad-slot">Рекламне місце (AdSense / партнерські посилання — додамо після запуску трафіку)</div>
+  <footer>
+    <span>© 2026 MyFactory Tools</span>
+    <span><a href="../privacy.html">Конфіденційність</a> · <a href="../about.html">Про сайт</a></span>
+  </footer>
+</div>
 </body>
 </html>
