@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kolumb369.github.io/my-factory/sitemap.xml

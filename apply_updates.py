@@ -91,71 +91,46 @@ def page_shell(title, desc, body, is_tool=False, faq_schema=None):
     nav_prefix = "../../" if is_tool else ""
     faq_script = ""
     if faq_schema:
-        faq_script = f'<script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>'
+        faq_script = '<script type="application/ld+json">' + json.dumps(faq_schema, ensure_ascii=False) + '</script>'
     year = datetime.date.today().year
-    return f"""<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — {SITE_NAME}</title>
-<meta name="description" content="{desc}">
-<meta name="robots" content="index,follow">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebApplication","name":"{title}","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{{"@type":"Offer","price":"0","priceCurrency":"UAH"}}}}</script>
-{faq_script}
-<style>{COMMON_CSS}</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="{nav_prefix}index.html">{LOGO_SVG}<span>{SITE_NAME}</span></a>
-    <nav class="nav">
-      <a href="{nav_prefix}index.html">Головна</a>
-      <a href="{nav_prefix}dashboard.html">Панель</a>
-    </nav>
-  </header>
-
-  <!-- AD_SLOT: top (з'явиться лише коли увімкнено в ad_config.js) -->
-  <div class="ad-slot" data-ad-slot="top"></div>
-
-  {body}
-
-  <!-- AD_SLOT: bottom (з'явиться лише коли увімкнено в ad_config.js) -->
-  <div class="ad-slot" data-ad-slot="bottom"></div>
-
-  <footer>
-    <span>© {year} {SITE_NAME}</span>
-    <span><a href="{nav_prefix}privacy.html">Конфіденційність</a> · <a href="{nav_prefix}about.html">Про сайт</a></span>
-  </footer>
-</div>
-<script src="{nav_prefix}ad_config.js"></script>
-</body>
-</html>"""
+    app_schema = json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":title,"applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}, ensure_ascii=False)
+    return (
+        '<!DOCTYPE html>\n<html lang="uk">\n<head>\n<meta charset="UTF-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'<title>{title} — {SITE_NAME}</title>\n'
+        f'<meta name="description" content="{desc}">\n'
+        '<meta name="robots" content="index,follow">\n'
+        f'<script type="application/ld+json">{app_schema}</script>\n'
+        f'{faq_script}\n'
+        f'<style>{COMMON_CSS}</style>\n</head>\n<body>\n<div class="wrap">\n'
+        f'  <header class="top"><a class="brand" href="{nav_prefix}index.html">{LOGO_SVG}<span>{SITE_NAME}</span></a>\n'
+        f'  <nav class="nav"><a href="{nav_prefix}index.html">Головна</a><a href="{nav_prefix}dashboard.html">Панель</a></nav></header>\n'
+        '  <div class="ad-slot" data-ad-slot="top"></div>\n'
+        f'  {body}\n'
+        '  <div class="ad-slot" data-ad-slot="bottom"></div>\n'
+        f'  <footer><span>© {year} {SITE_NAME}</span><span><a href="{nav_prefix}privacy.html">Конфіденційність</a> · <a href="{nav_prefix}about.html">Про сайт</a></span></footer>\n'
+        '</div>\n'
+        f'<script src="{nav_prefix}ad_config.js"></script>\n'
+        '</body>\n</html>'
+    )
 
 def faq_block(items):
-    rows = "".join(
-        f"<details><summary>{q}</summary><p>{a}</p></details>"
-        for q, a in items
-    )
+    rows = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
     return f'<div class="card faq"><h2>Часті питання та як користуватися</h2>{rows}</div>'
 
 def faq_schema(items):
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in items
-        ]
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]
     }
 
-# ================= 1. CSV -> JSON =================
 csv_faq = [
     ("Як конвертувати CSV у JSON?", "Вставте CSV-текст або виберіть файл .csv, натисніть «Конвертувати в JSON» і за потреби завантажте результат кнопкою «Завантажити .json»."),
     ("Чи передаються дані на сервер?", "Ні. Уся обробка відбувається локально у вашому браузері через JavaScript."),
-    ("Як обробляються лапки та коми всередині значень?", "Парсер підтримує стандартні CSV-лапки: поля в подвійних лапках можуть містити коми та екрановані лапки."),
+    ("Як обробляються лапки та коми всередині значень?", "Парсер підтримує стандартні CSV-лапки: поля в подвійних лапках можуть містити коми та екрановані лапки.")
 ]
-CSV_HTML = """<h1>Конвертер CSV у JSON</h1>
+CSV_HTML = r"""<h1>Конвертер CSV у JSON</h1>
 <p class="lead">Завантаж CSV-файл або встав текст. Обробка відбувається локально у твоєму браузері.</p>
 <div class="card">
   <label>Файл .csv</label>
@@ -172,7 +147,7 @@ CSV_HTML = """<h1>Конвертер CSV у JSON</h1>
   <pre class="result" id="out">Тут з’явиться JSON…</pre>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(csv_faq) + """
+""" + faq_block(csv_faq) + r"""
 <script>
 function parseCSV(text){
   const rows=[]; let row=[], cur='', inQ=false;
@@ -185,8 +160,8 @@ function parseCSV(text){
     } else {
       if(c==='"') inQ=true;
       else if(c===','){row.push(cur);cur='';}
-      else if(c==='\\n' || c==='\\r'){
-        if(c==='\\r' && n==='\\n') i++;
+      else if(c==='\n' || c==='\r'){
+        if(c==='\r' && n==='\n') i++;
         row.push(cur); cur='';
         if(row.some(x=>x.trim()!=='')) rows.push(row);
         row=[];
@@ -211,7 +186,7 @@ function convert(){
   document.getElementById('out').textContent=JSON.stringify(data,null,2);
 }
 function fillExample(){
-  document.getElementById('input').value='name,role,salary\\nОлена,бухгалтер,28000\\nІгор,менеджер,22000\\nМарія,бухгалтер,26000';
+  document.getElementById('input').value='name,role,salary\nОлена,бухгалтер,28000\nІгор,менеджер,22000\nМарія,бухгалтер,26000';
   convert();
 }
 document.getElementById('file').addEventListener('change',e=>{
@@ -220,24 +195,19 @@ document.getElementById('file').addEventListener('change',e=>{
   r.onload=()=>{document.getElementById('input').value=r.result; convert();};
   r.readAsText(f,'utf-8');
 });
-function copyOut(){
-  navigator.clipboard?.writeText(document.getElementById('out').textContent);
-  alert('Скопійовано!');
-}
+function copyOut(){navigator.clipboard?.writeText(document.getElementById('out').textContent);alert('Скопійовано!');}
 function downloadOut(){
   const blob=new Blob([document.getElementById('out').textContent],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='data.json'; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data.json'; a.click();
 }
 </script>"""
 
-# ================= 2. SRT Cleaner =================
 srt_faq = [
     ("Що робить очищувач субтитрів?", "Видаляє HTML-теги (<i>, <b>, <font> тощо), службові теги ASS/SSA у фігурних дужках, зайві пробіли та порожні блоки."),
     ("Чи можна вставити текст без файлу?", "Так, просто вставте вміст .srt у текстове поле і натисніть «Очистити»."),
-    ("Чи зберігається оригінальний файл?", "Так, інструмент створює новий файл cleaned.srt для завантаження і не змінює ваш оригінал."),
+    ("Чи зберігається оригінальний файл?", "Так, інструмент створює новий файл cleaned.srt для завантаження і не змінює ваш оригінал.")
 ]
-SRT_HTML = """<h1>Очищувач субтитрів SRT</h1>
+SRT_HTML = r"""<h1>Очищувач субтитрів SRT</h1>
 <p class="lead">Видаляє HTML-теги, зайві пробіли та порожні блоки з файлу субтитрів .srt.</p>
 <div class="card">
   <label>Файл .srt</label>
@@ -254,21 +224,21 @@ SRT_HTML = """<h1>Очищувач субтитрів SRT</h1>
   <pre class="result" id="out">Тут з’явиться чистий SRT…</pre>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(srt_faq) + """
+""" + faq_block(srt_faq) + r"""
 <script>
 function clean(){
   let t=document.getElementById('input').value;
   if(!t.trim()){document.getElementById('out').textContent='Порожній ввід';return;}
   t=t.replace(/<[^>]+>/g,'');
-  t=t.replace(/\\{\\\\[^}]+\\\\}/g,'');
-  const blocks=t.split(/\\r?\\n\\s*\\r?\\n+/).map(b=>{
-    const lines=b.split(/\\r?\\n/).map(l=>l.replace(/\\s+/g,' ').trim());
-    return lines.join('\\n').trim();
+  t=t.replace(/\{[^}]+\}/g,'');
+  const blocks=t.split(/\r?\n\s*\r?\n+/).map(b=>{
+    const lines=b.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim());
+    return lines.join('\n').trim();
   }).filter(b=>b.length>0);
-  document.getElementById('out').textContent=blocks.join('\\n\\n')+'\\n';
+  document.getElementById('out').textContent=blocks.join('\n\n')+'\n';
 }
 function fillExample(){
-  document.getElementById('input').value='1\\n00:00:01,000 --> 00:00:03,500\\n<i>Привіт,   це тестовий   субтитр!</i>\\n\\n2\\n00:00:04,000 --> 00:00:06,000\\n<font color="#ffffff">Другий рядок</font>\\n\\n\\n';
+  document.getElementById('input').value='1\n00:00:01,000 --> 00:00:03,500\n<i>Привіт,   це тестовий   субтитр!</i>\n\n2\n00:00:04,000 --> 00:00:06,000\n<font color="#ffffff">Другий рядок</font>\n\n\n';
   clean();
 }
 document.getElementById('file').addEventListener('change',e=>{
@@ -284,13 +254,12 @@ function downloadOut(){
 }
 </script>"""
 
-# ================= 3. Plywood Cut =================
 ply_faq = [
     ("Як вказати деталі для розкрою?", "Кожна деталь з нового рядка у форматі ширина x висота x кількість, наприклад 600x400x4."),
     ("Який алгоритм розкладки використовується?", "Проста полична (shelf) укладка з сортуванням деталей за висотою та шириною — швидка оцінка кількості листів і візуальна схема."),
-    ("Чи можна врахувати пропил?", "Наразі розрахунок орієнтовний без запасу на пропил; для точного розкрою додайте 3–5 мм до кожної деталі."),
+    ("Чи можна врахувати пропил?", "Наразі розрахунок орієнтовний без запасу на пропил; для точного розкрою додайте 3–5 мм до кожної деталі.")
 ]
-PLY_HTML = """<h1>Калькулятор розкрою фанери / плит</h1>
+PLY_HTML = r"""<h1>Калькулятор розкрою фанери / плит</h1>
 <p class="lead">Вкажи розмір листа та список деталей — отримай кількість листів і схему розкладки.</p>
 <div class="card">
   <div class="row">
@@ -309,15 +278,15 @@ PLY_HTML = """<h1>Калькулятор розкрою фанери / плит<
   <canvas id="cv" width="800" height="420" style="display:none;width:100%;height:auto;margin-top:14px;border:1px solid var(--border);border-radius:10px;background:#0b1322"></canvas>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(ply_faq) + """
+""" + faq_block(ply_faq) + r"""
 <script>
 function calc(){
   const SW=+document.getElementById('sw').value, SH=+document.getElementById('sh').value;
   const raw=document.getElementById('parts').value.trim();
   if(!SW||!SH||!raw){alert('Заповніть розміри та деталі');return;}
   let parts=[];
-  raw.split(/\\n/).forEach(l=>{
-    const m=l.trim().match(/^(\\d+)\\s*[xх*]\\s*(\\d+)\\s*[xх*]\\s*(\\d+)$/i);
+  raw.split(/\n/).forEach(l=>{
+    const m=l.trim().match(/^(\d+)\s*[xх*]\s*(\d+)\s*[xх*]\s*(\d+)$/i);
     if(m){
       const w=+m[1], h=+m[2], q=+m[3];
       for(let i=0;i<q;i++) parts.push({w,h});
@@ -349,14 +318,13 @@ function calc(){
   const totalArea=parts.reduce((a,p)=>a+p.w*p.h,0);
   const usedArea=sheets.length*SW*SH;
   const util=((totalArea/usedArea)*100).toFixed(1);
-  document.getElementById('summary').textContent=
-    `Деталей: ${parts.length}\\nПотрібно листів: ${sheets.length}\\nВикористання матеріалу: ${util}%`;
+  document.getElementById('summary').textContent='Деталей: '+parts.length+'\nПотрібно листів: '+sheets.length+'\nВикористання матеріалу: '+util+'%';
   draw(sheets, SW, SH);
 }
 function fillExample(){
   document.getElementById('sw').value=2440;
   document.getElementById('sh').value=1220;
-  document.getElementById('parts').value='600x400x4\\n400x300x6\\n800x500x2';
+  document.getElementById('parts').value='600x400x4\n400x300x6\n800x500x2';
   calc();
 }
 function draw(sheets, SW, SH){
@@ -375,25 +343,23 @@ function draw(sheets, SW, SH){
     s.shelves.forEach(sh=>{
       sh.items.forEach(it=>{
         const col=colsArr[ci++%colsArr.length];
-        ctx.fillStyle=col+'44';
-        ctx.strokeStyle=col;
+        ctx.fillStyle=col+'44'; ctx.strokeStyle=col;
         ctx.fillRect(ox+it.x*sx, oy+it.y*sy, it.w*sx, it.h*sy);
         ctx.strokeRect(ox+it.x*sx, oy+it.y*sy, it.w*sx, it.h*sy);
         ctx.fillStyle='#e2e8f0'; ctx.font='11px sans-serif';
-        ctx.fillText(`${it.w}×${it.h}`, ox+it.x*sx+4, oy+it.y*sy+15);
+        ctx.fillText(it.w+'×'+it.h, ox+it.x*sx+4, oy+it.y*sy+15);
       });
     });
   });
 }
 </script>"""
 
-# ================= 4. VAT Reconciliation =================
 vat_faq = [
     ("Що перевіряє звірка ПН/РК?", "Порівнює список податкових накладних (номер + сума) зі списком квитанцій/статусів і знаходить ПН без квитанції, заблоковані/відмовлені та дублікати."),
     ("Який формат рядків підтримується?", "Номер та значення через крапку з комою, кому або табуляцію. Наприклад: ПН001; 12000 або ПН001; Квитанція 1."),
-    ("Чи безпечно завантажувати реєстр ПН?", "Так, файл читається виключно у вашому браузері й нікуди не надсилається."),
+    ("Чи безпечно завантажувати реєстр ПН?", "Так, файл читається виключно у вашому браузері й нікуди не надсилається.")
 ]
-VAT_HTML = """<h1>Звірка ПН/РК та квитанцій</h1>
+VAT_HTML = r"""<h1>Звірка ПН/РК та квитанцій</h1>
 <p class="lead">Встав два списки: реєстр податкових накладних (А) та квитанції/статуси (Б). Інструмент знайде ПН без квитанцій, заблоковані та дублікати. Дані не покидають браузер.</p>
 <div class="card">
   <div class="row">
@@ -418,13 +384,13 @@ VAT_HTML = """<h1>Звірка ПН/РК та квитанцій</h1>
   <p class="note">Формат рядка: <code>номер; сума</code> для А і <code>номер; статус</code> для Б. Підтримуються <code>;</code>, кома або табуляція.</p>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(vat_faq) + """
+""" + faq_block(vat_faq) + r"""
 <script>
 let vatRows = [];
 function parseLines(txt){
-  return txt.split(/\\r?\\n/).map(l=>l.trim()).filter(l=>l).map(l=>{
-    const parts = l.split(/[;\\t,]+/).map(x=>x.trim());
-    const num = (parts[0]||'').toUpperCase().replace(/\\s+/g,'');
+  return txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l).map(l=>{
+    const parts = l.split(/[;\t,]+/).map(x=>x.trim());
+    const num = (parts[0]||'').toUpperCase().replace(/\s+/g,'');
     const rest = parts.slice(1).join(' ');
     return {num, rest};
   }).filter(x=>x.num);
@@ -456,22 +422,22 @@ function checkReconciliation(){
 
   const sum = document.getElementById('summary');
   sum.style.display='block';
-  sum.textContent = `Всього ПН у списку А: ${total}\\nБез квитанції: ${noReceipt}\\nЗаблоковано/відмова: ${blocked}\\nДублікатів: ${dup}`;
+  sum.textContent = 'Всього ПН у списку А: '+total+'\nБез квитанції: '+noReceipt+'\nЗаблоковано/відмова: '+blocked+'\nДублікатів: '+dup;
 
-  const html = `<table><thead><tr><th>ПН/РК</th><th>Сума / дані</th><th>К-сть</th><th>Статус</th><th>Рекомендація</th></tr></thead><tbody>${
-    vatRows.map(r=>`<tr><td>${r.num}</td><td>${r.amount}</td><td>${r.qty}</td><td><span class="badge ${r.badge}">${r.status}</span></td><td>${r.rec}</td></tr>`).join('')
-  }</tbody></table>`;
+  const html = '<table><thead><tr><th>ПН/РК</th><th>Сума / дані</th><th>К-сть</th><th>Статус</th><th>Рекомендація</th></tr></thead><tbody>'+
+    vatRows.map(r=>'<tr><td>'+r.num+'</td><td>'+r.amount+'</td><td>'+r.qty+'</td><td><span class="badge '+r.badge+'">'+r.status+'</span></td><td>'+r.rec+'</td></tr>').join('')+
+    '</tbody></table>';
   document.getElementById('tableWrap').innerHTML = html;
 }
 function fillExample(){
-  document.getElementById('listA').value='ПН001; 12000\\nПН002; 8500\\nПН003; 4300\\nПН004; 15000\\nПН004; 15000';
-  document.getElementById('listB').value='ПН001; Квитанція 1\\nПН002; Заблоковано\\nПН003; Квитанція 1';
+  document.getElementById('listA').value='ПН001; 12000\nПН002; 8500\nПН003; 4300\nПН004; 15000\nПН004; 15000';
+  document.getElementById('listB').value='ПН001; Квитанція 1\nПН002; Заблоковано\nПН003; Квитанція 1';
   checkReconciliation();
 }
 function downloadVatCsv(){
   if(!vatRows.length){ alert('Спочатку натисніть Перевірити'); return; }
-  const lines = ['Номер;Сума;К-сть;Статус;Рекомендація', ...vatRows.map(r=>`${r.num};${r.amount};${r.qty};${r.status};${r.rec}`)];
-  const blob = new Blob([lines.join('\\n')], {type:'text/csv;charset=utf-8'});
+  const lines = ['Номер;Сума;К-сть;Статус;Рекомендація'].concat(vatRows.map(r=>r.num+';'+r.amount+';'+r.qty+';'+r.status+';'+r.rec));
+  const blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='vat_reconciliation.csv'; a.click();
 }
 function loadFile(inputId, targetId){
@@ -482,13 +448,12 @@ document.getElementById('fileA').addEventListener('change', ()=>loadFile('fileA'
 document.getElementById('fileB').addEventListener('change', ()=>loadFile('fileB','listB'));
 </script>"""
 
-# ================= 5. Vacation / ESV =================
 vac_faq = [
     ("Як розподіляються перехідні відпускні?", "Сума відпускних ділиться пропорційно до календарних днів відпустки, що припадають на кожен місяць, і додається до зарплати відповідного місяця."),
     ("Як рахується доплата до МЗП та ЄСВ?", "Інструмент порівнює загальну базу місяця (зарплата + відпускні) з МЗП, показує потрібну доплату та нараховує ЄСВ на базу не меншу за МЗП."),
-    ("Чи можна змінити ставку ЄСВ?", "Так, поле ставки доступне для редагування (стандартно 22%, для деяких випадків — 8.41% тощо)."),
+    ("Чи можна змінити ставку ЄСВ?", "Так, поле ставки доступне для редагування (стандартно 22%, для деяких випадків — 8.41% тощо).")
 ]
-VAC_HTML = """<h1>Калькулятор перехідних відпускних, ЄСВ та МЗП</h1>
+VAC_HTML = r"""<h1>Калькулятор перехідних відпускних, ЄСВ та МЗП</h1>
 <p class="lead">Розподіл відпускних між двома місяцями, розрахунок ЄСВ і доплати до мінімальної зарплати.</p>
 <div class="card">
   <div class="row">
@@ -515,7 +480,7 @@ VAC_HTML = """<h1>Калькулятор перехідних відпускни
   <div id="vacOut" class="result">Тут з’явиться розрахунок…</div>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(vac_faq) + """
+""" + faq_block(vac_faq) + r"""
 <script>
 function calcMonth(name, sal, vac, mzp, rate){
   const base = sal + vac;
@@ -530,13 +495,13 @@ function calcVac(){
     calcMonth(document.getElementById('m1name').value, +document.getElementById('m1sal').value||0, +document.getElementById('m1vac').value||0, +document.getElementById('m1mzp').value||0, rate),
     calcMonth(document.getElementById('m2name').value, +document.getElementById('m2sal').value||0, +document.getElementById('m2vac').value||0, +document.getElementById('m2mzp').value||0, rate)
   ];
-  let txt = 'Місяць | База (зп+відп.) | МЗП | Доплата до МЗП | База ЄСВ | ЄСВ\\n';
-  txt += '------------------------------------------------------------\\n';
+  let txt = 'Місяць | База (зп+відп.) | МЗП | Доплата до МЗП | База ЄСВ | ЄСВ\n';
+  txt += '------------------------------------------------------------\n';
   rows.forEach(r=>{
-    txt += `${r.name} | ${r.base.toFixed(2)} | ${r.mzp.toFixed(2)} | ${r.topUp.toFixed(2)} | ${r.esvBase.toFixed(2)} | ${r.esv.toFixed(2)}\\n`;
+    txt += r.name+' | '+r.base.toFixed(2)+' | '+r.mzp.toFixed(2)+' | '+r.topUp.toFixed(2)+' | '+r.esvBase.toFixed(2)+' | '+r.esv.toFixed(2)+'\n';
   });
   const totalEsv = rows.reduce((a,r)=>a+r.esv,0);
-  txt += '\\nВсього ЄСВ до сплати: ' + totalEsv.toFixed(2) + ' грн';
+  txt += '\nВсього ЄСВ до сплати: ' + totalEsv.toFixed(2) + ' грн';
   document.getElementById('vacOut').textContent = txt;
 }
 function fillExample(){
@@ -553,13 +518,12 @@ function fillExample(){
 }
 </script>"""
 
-# ================= 6. Sick leave =================
 sick_faq = [
     ("Як оплачуються перші дні лікарняного?", "Перші 5 календарних днів тимчасової непрацездатності оплачує роботодавець, решту днів — ПФУ (за умови наявності страхового стажу)."),
     ("Як враховується страховий стаж?", "Відсоток оплати залежить від стажу: до 3 років — 50%, 3–5 — 60%, 5–8 — 70%, понад 8 років — 100%."),
-    ("Що робити, якщо працівник працював під час хвороби?", "Дні роботи під час лікарняного не оплачуються як лікарняні; потрібно врахувати це в табелі. Поставте відповідну галочку в калькуляторі для нагадування."),
+    ("Що робити, якщо працівник працював під час хвороби?", "Дні роботи під час лікарняного не оплачуються як лікарняні; потрібно врахувати це в табелі. Поставте відповідну галочку в калькуляторі для нагадування.")
 ]
-SICK_HTML = """<h1>Калькулятор лікарняних і дедлайнів ПФУ</h1>
+SICK_HTML = r"""<h1>Калькулятор лікарняних і дедлайнів ПФУ</h1>
 <p class="lead">Розрахунок оплати лікарняного за стажем, поділ на оплату роботодавцем (перші 5 днів) та ПФУ, орієнтовний дедлайн подання заяви-розрахунку.</p>
 <div class="card">
   <div class="row3">
@@ -584,7 +548,7 @@ SICK_HTML = """<h1>Калькулятор лікарняних і дедлайн
   <div id="sickOut" class="result">Тут з’явиться розрахунок…</div>
 </div>
 <div class="ad-slot" data-ad-slot="inArticle"></div>
-""" + faq_block(sick_faq) + """
+""" + faq_block(sick_faq) + r"""
 <script>
 function calcSick(){
   const s = document.getElementById('start').value;
@@ -606,13 +570,13 @@ function calcSick(){
   const monthEnd = new Date(d2.getFullYear(), d2.getMonth()+1, 0);
   const deadline = new Date(monthEnd.getTime() + 10*86400000);
 
-  let txt = `Кількість календарних днів: ${days}\\n`;
-  txt += `Оплата за стажем: ${(pct*100).toFixed(0)}%, денна ставка: ${daily.toFixed(2)} грн\\n`;
-  txt += `Роботодавець (${employerDays} дн.): ${employerPay.toFixed(2)} грн\\n`;
-  txt += `ПФУ (${pfuDays} дн.): ${pfuPay.toFixed(2)} грн\\n`;
-  txt += `Разом: ${total.toFixed(2)} грн\\n`;
-  txt += `Орієнтовний дедлайн подання заяви-розрахунку: до ${deadline.toLocaleDateString('uk-UA')} (10 кал. днів після місяця закриття)\\n`;
-  if(worked) txt += '\\nУвага: якщо працівник працював під час хвороби, ці дні не оплачуються (потрібно виключити згідно з табелем).';
+  let txt = 'Кількість календарних днів: '+days+'\n';
+  txt += 'Оплата за стажем: '+(pct*100).toFixed(0)+'%, денна ставка: '+daily.toFixed(2)+' грн\n';
+  txt += 'Роботодавець ('+employerDays+' дн.): '+employerPay.toFixed(2)+' грн\n';
+  txt += 'ПФУ ('+pfuDays+' дн.): '+pfuPay.toFixed(2)+' грн\n';
+  txt += 'Разом: '+total.toFixed(2)+' грн\n';
+  txt += 'Орієнтовний дедлайн подання заяви-розрахунку: до '+deadline.toLocaleDateString('uk-UA')+' (10 кал. днів після місяця закриття)\n';
+  if(worked) txt += '\nУвага: якщо працівник працював під час хвороби, ці дні не оплачуються (потрібно виключити згідно з табелем).';
   document.getElementById('sickOut').textContent = txt;
 }
 function fillExample(){
@@ -626,54 +590,12 @@ function fillExample(){
 </script>"""
 
 tool_defs = [
-    {
-        "slug": "vat-reconciliation",
-        "title": "Звірка ПН/РК та квитанцій",
-        "desc": "Пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. Обробка файлів локально у браузері.",
-        "category": "accounting",
-        "html": VAT_HTML,
-        "faq": vat_faq
-    },
-    {
-        "slug": "vacation-esv-calc",
-        "title": "Калькулятор перехідних відпускних та ЄСВ",
-        "desc": "Розподіл відпускних між місяцями, перевірка бази ЄСВ та доплати до МЗП.",
-        "category": "accounting",
-        "html": VAC_HTML,
-        "faq": vac_faq
-    },
-    {
-        "slug": "sick-leave-calc",
-        "title": "Калькулятор лікарняних і дедлайнів ПФУ",
-        "desc": "Розрахунок виплати за стажем, перші 5 днів роботодавцем, решта ПФУ, орієнтовний дедлайн заяви-розрахунку.",
-        "category": "accounting",
-        "html": SICK_HTML,
-        "faq": sick_faq
-    },
-    {
-        "slug": "csv-to-json",
-        "title": "Конвертер CSV у JSON",
-        "desc": "Завантаж CSV — отримай JSON із коректним парсингом лапок і ком. Працює офлайн у браузері.",
-        "category": "files",
-        "html": CSV_HTML,
-        "faq": csv_faq
-    },
-    {
-        "slug": "srt-cleaner",
-        "title": "Очищувач субтитрів SRT",
-        "desc": "Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.",
-        "category": "files",
-        "html": SRT_HTML,
-        "faq": srt_faq
-    },
-    {
-        "slug": "plywood-cut",
-        "title": "Калькулятор розкрою фанери",
-        "desc": "Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.",
-        "category": "files",
-        "html": PLY_HTML,
-        "faq": ply_faq
-    },
+    {"slug":"vat-reconciliation","title":"Звірка ПН/РК та квитанцій","desc":"Пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. Обробка файлів локально у браузері.","category":"accounting","html":VAT_HTML,"faq":vat_faq},
+    {"slug":"vacation-esv-calc","title":"Калькулятор перехідних відпускних та ЄСВ","desc":"Розподіл відпускних між місяцями, перевірка бази ЄСВ та доплати до МЗП.","category":"accounting","html":VAC_HTML,"faq":vac_faq},
+    {"slug":"sick-leave-calc","title":"Калькулятор лікарняних і дедлайнів ПФУ","desc":"Розрахунок виплати за стажем, перші 5 днів роботодавцем, решта ПФУ, орієнтовний дедлайн заяви-розрахунку.","category":"accounting","html":SICK_HTML,"faq":sick_faq},
+    {"slug":"csv-to-json","title":"Конвертер CSV у JSON","desc":"Завантаж CSV — отримай JSON із коректним парсингом лапок і ком. Працює офлайн у браузері.","category":"files","html":CSV_HTML,"faq":csv_faq},
+    {"slug":"srt-cleaner","title":"Очищувач субтитрів SRT","desc":"Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.","category":"files","html":SRT_HTML,"faq":srt_faq},
+    {"slug":"plywood-cut","title":"Калькулятор розкрою фанери","desc":"Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.","category":"files","html":PLY_HTML,"faq":ply_faq},
 ]
 
 all_meta = []
@@ -682,37 +604,24 @@ today = datetime.date.today().isoformat()
 for t in tool_defs:
     d = os.path.join(TOOLS, t["slug"])
     os.makedirs(d, exist_ok=True)
-    page = page_shell(
-        t["title"], t["desc"], t["html"],
-        is_tool=True,
-        faq_schema=faq_schema(t["faq"])
-    )
+    page = page_shell(t["title"], t["desc"], t["html"], is_tool=True, faq_schema=faq_schema(t["faq"]))
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
-    meta = {
-        "slug": t["slug"],
-        "title": t["title"],
-        "desc": t["desc"],
-        "category": t["category"],
-        "date": today,
-        "status": "ok"
-    }
+    meta = {"slug":t["slug"],"title":t["title"],"desc":t["desc"],"category":t["category"],"date":today,"status":"ok"}
     json.dump(meta, open(os.path.join(d, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     all_meta.append(meta)
 
-# Головна сторінка з категоріями, бейджами довіри та пошуком
 def render_cards(items):
     return "".join(
-        f'''<div class="tool-card" data-search="{t['title'].lower()} {t['desc'].lower()}">
-          <div><h3>{t['title']}</h3><p>{t['desc']}</p></div>
-          <a class="btn" href="tools/{t['slug']}/index.html">Відкрити інструмент →</a>
-        </div>'''
+        '<div class="tool-card" data-search="'+t["title"].lower()+' '+t["desc"].lower()+'">'
+        '<div><h3>'+t["title"]+'</h3><p>'+t["desc"]+'</p></div>'
+        '<a class="btn" href="tools/'+t["slug"]+'/index.html">Відкрити інструмент →</a></div>'
         for t in items
     )
 
 acc_items = [t for t in all_meta if t["category"] == "accounting"]
 file_items = [t for t in all_meta if t["category"] == "files"]
 
-home_body = """
+home_body = r"""
 <h1>Корисні браузерні інструменти</h1>
 <p class="lead">Безкоштовні інструменти для бухгалтерів, підприємців та роботи з файлами. Усе працює локально у вашому браузері.</p>
 <div class="badges">
@@ -724,26 +633,25 @@ home_body = """
   <input id="search" type="search" placeholder="Пошук інструмента (напр. ПН, ЄСВ, CSV)…" oninput="filterCards(this.value)">
 </div>
 <div class="section-title">📊 Бухгалтерія та податки</div>
-<div class="grid" id="grid-accounting">{render_cards(acc_items)}</div>
+<div class="grid">__ACC_CARDS__</div>
 <div class="section-title">🗂 Файли, тексти та розрахунки</div>
-<div class="grid" id="grid-files">{render_cards(file_items)}</div>
+<div class="grid">__FILE_CARDS__</div>
 <script>
 function filterCards(q){
   q=(q||'').trim().toLowerCase();
-  document.querySelectorAll('.tool-card').forEach(el=>{
-    const txt=el.getAttribute('data-search')||'';
+  document.querySelectorAll('.tool-card').forEach(function(el){
+    var txt=el.getAttribute('data-search')||'';
     el.style.display = (!q || txt.includes(q)) ? '' : 'none';
   });
 }
 </script>
-"""
-.replace("{render_cards(acc_items)}", render_cards(acc_items)).replace("{render_cards(file_items)}", render_cards(file_items))
+""".replace("__ACC_CARDS__", render_cards(acc_items)).replace("__FILE_CARDS__", render_cards(file_items))
+
 open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(
     page_shell("Головна", "Безкоштовні онлайн-інструменти для бухгалтерів, підприємців та роботи з файлами.", home_body)
 )
 
-# Панель власника
-dash_body = """
+dash_body = r"""
 <h1>Панель власника</h1>
 <p class="lead">Контроль згенерованих інструментів, оновлень та доходу.</p>
 <div class="grid">
@@ -761,14 +669,14 @@ dash_body = """
   <p class="note">Щоб увімкнути рекламу на сайті: відкрий файл <code>public/ad_config.js</code>, встав код банера (AdSense або партнерський) та постав <code>enabled: true</code>. Банери автоматично з’являться у дозволених місцях.</p>
 </div>
 <script>
-fetch('data.json').then(r=>r.json()).then(d=>{
+fetch('data.json').then(function(r){return r.json();}).then(function(d){
   document.getElementById('total').innerText = d.total_tools;
-  document.getElementById('earned').innerText = '$' + (d.earnings?.total_usd ?? 0).toFixed(2);
+  document.getElementById('earned').innerText = '$' + (d.earnings && d.earnings.total_usd ? d.earnings.total_usd.toFixed(2) : '0.00');
   document.getElementById('updated').innerText = d.updated;
-  document.getElementById('finNote').innerText = d.earnings?.note || '';
-  document.getElementById('tools').innerHTML = (d.tools||[]).map(t =>
-    `<div class="tool-card"><div><h3><a href="tools/${t.slug}/index.html">${t.title}</a></h3><p>${t.desc}</p></div><small style="color:var(--muted)">${t.date}</small></div>`
-  ).join('');
+  document.getElementById('finNote').innerText = (d.earnings && d.earnings.note) || '';
+  document.getElementById('tools').innerHTML = (d.tools||[]).map(function(t){
+    return '<div class="tool-card"><div><h3><a href="tools/'+t.slug+'/index.html">'+t.title+'</a></h3><p>'+t.desc+'</p></div><small style="color:var(--muted)">'+t.date+'</small></div>';
+  }).join('');
 });
 </script>
 """
@@ -776,7 +684,6 @@ open(os.path.join(PUB, "dashboard.html"), "w", encoding="utf-8").write(
     page_shell("Панель власника", "Внутрішня панель контролю.", dash_body)
 )
 
-# Privacy & About
 open(os.path.join(PUB, "privacy.html"), "w", encoding="utf-8").write(
     page_shell("Політика конфіденційності", "Privacy",
         "<h1>Політика конфіденційності</h1><div class='card'><p>Усі інструменти працюють локально у браузері. Персональні дані та завантажені файли не надсилаються на сервер. Сторонні рекламні мережі (після підключення) можуть використовувати cookies.</p></div>")
@@ -786,7 +693,6 @@ open(os.path.join(PUB, "about.html"), "w", encoding="utf-8").write(
         "<h1>Про сайт</h1><div class='card'><p>MyFactory · Інструменти — колекція безкоштовних браузерних інструментів для бухгалтерів, підприємців та швидкої роботи з файлами й розрахунками.</p></div>")
 )
 
-# ad_config.js — єдине місце для підключення реклами
 ad_config = r"""/*
   КЕРУВАННЯ РЕКЛАМОЮ НА САЙТІ
   ---------------------------
@@ -813,7 +719,7 @@ window.SITE_ADS = {
   if (cfg.headAdScript) {
     var tmp = document.createElement('div');
     tmp.innerHTML = cfg.headAdScript;
-    Array.from(tmp.childNodes).forEach(function(n){ document.head.appendChild(n); });
+    Array.prototype.slice.call(tmp.childNodes).forEach(function(n){ document.head.appendChild(n); });
   }
   if (!cfg.enabled) return;
   document.querySelectorAll('.ad-slot').forEach(function(slot){
@@ -829,31 +735,23 @@ window.SITE_ADS = {
 """
 open(os.path.join(PUB, "ad_config.js"), "w", encoding="utf-8").write(ad_config)
 
-# robots.txt
 open(os.path.join(PUB, "robots.txt"), "w", encoding="utf-8").write(
-    f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n"
+    "User-agent: *\nAllow: /\nSitemap: " + BASE_URL + "/sitemap.xml\n"
 )
 
-# data.json
 data = {
     "updated": datetime.datetime.now().isoformat(timespec="seconds"),
     "total_tools": len(all_meta),
     "tools": all_meta,
-    "earnings": {
-        "adsense_usd": 0.0,
-        "affiliate_usd": 0.0,
-        "total_usd": 0.0,
-        "note": "Оновлюй вручну в data.json або підключи API пізніше"
-    }
+    "earnings": {"adsense_usd": 0.0, "affiliate_usd": 0.0, "total_usd": 0.0, "note": "Оновлюй вручну в data.json або підключи API пізніше"}
 }
 json.dump(data, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-# sitemap.xml
-urls = [
-    f"<url><loc>{BASE_URL}/</loc></url>",
-    f"<url><loc>{BASE_URL}/dashboard.html</loc></url>",
-] + [f"<url><loc>{BASE_URL}/tools/{t['slug']}/</loc></url>" for t in all_meta]
+urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/dashboard.html</loc></url>"] + [
+    f"<url><loc>{BASE_URL}/tools/{t['slug']}/</loc></url>" for t in all_meta
+]
 open(os.path.join(PUB, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>"
 )
+
 print("OK: оновлено дизайн, категорії, приклади, FAQ, ad_config.js та sitemap. Інструментів:", len(all_meta))

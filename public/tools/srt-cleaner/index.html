@@ -3,50 +3,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Очищувач субтитрів SRT — MyFactory Tools</title>
+<title>Очищувач субтитрів SRT — MyFactory · Інструменти</title>
 <meta name="description" content="Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Очищувач субтитрів SRT", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Що робить очищувач субтитрів?", "acceptedAnswer": {"@type": "Answer", "text": "Видаляє HTML-теги (<i>, <b>, <font> тощо), службові теги ASS/SSA у фігурних дужках, зайві пробіли та порожні блоки."}}, {"@type": "Question", "name": "Чи можна вставити текст без файлу?", "acceptedAnswer": {"@type": "Answer", "text": "Так, просто вставте вміст .srt у текстове поле і натисніть «Очистити»."}}, {"@type": "Question", "name": "Чи зберігається оригінальний файл?", "acceptedAnswer": {"@type": "Answer", "text": "Так, інструмент створює новий файл cleaned.srt для завантаження і не змінює ваш оригінал."}}]}</script>
 <style>
-:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e}
+:root{
+  --bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#2b3a52;
+  --text:#e6edf7;--muted:#a3b3c9;--accent:#38bdf8;--accent2:#2563eb;
+  --ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--radius:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#16233b 0%,var(--bg) 55%);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
-.brand{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
-.nav a{margin-left:14px;font-size:.95rem}
-h1{font-size:1.8rem;margin:8px 0 10px}
-p.lead{color:var(--muted);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
-.tool-card:hover{border-color:var(--accent)}
-.tool-card h3{margin:0 0 8px;font-size:1.15rem}
-.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-.btn,.tool-card .btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem;text-align:center}
-.btn:hover{background:#1d4ed8;text-decoration:none}
-.btn.secondary{background:#334155}.btn.secondary:hover{background:#475569}
-label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
-input,textarea,select{width:100%;background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit}
-textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.88rem;max-height:300px;overflow:auto}
-.stat{font-size:1.7rem;font-weight:800;color:var(--ok)}
-.ad-slot{margin-top:28px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:#64748b;font-size:.85rem}
-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-canvas{max-width:100%;background:#0f172a;border:1px solid var(--border);border-radius:10px;margin-top:12px}
-@media(max-width:600px){.row{grid-template-columns:1fr}}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 16px;border-bottom:1px solid var(--border);margin-bottom:26px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:.2px;color:#fff}
+.brand:hover{text-decoration:none}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.nav{display:flex;gap:14px;align-items:center}
+.nav a{font-size:.95rem;color:var(--accent);font-weight:500}
+h1{font-size:1.85rem;line-height:1.22;margin:6px 0 10px;letter-spacing:-.3px}
+h2{font-size:1.25rem;margin:22px 0 10px}
+h3{margin:0 0 8px;font-size:1.08rem}
+p.lead{color:var(--muted);margin:0 0 20px;font-size:1.02rem}
+.card{background:linear-gradient(180deg,#131c2e 0%,#101827 100%);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
+.tool-card{background:linear-gradient(180deg,#131c2e 0%,#101827 100%);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 8px 22px -12px rgba(0,0,0,.6)}
+.tool-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(56,189,248,.28)}
+.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.94rem}
+.btn{display:inline-block;background:var(--accent2);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:650;cursor:pointer;font-size:.94rem;text-align:center;transition:background .15s,transform .1s}
+.btn:hover{background:#1d4ed8;text-decoration:none;color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:#263449;color:#dbe7f7}
+.btn.secondary:hover{background:#33455f}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px;font-weight:500}
+input,textarea,select{width:100%;background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+input[type=file]{padding:8px;font-size:.88rem;color:var(--muted)}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.result{background:#0b1322;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.87rem;max-height:340px;overflow:auto}
+.stat{font-size:1.8rem;font-weight:800;color:var(--ok);line-height:1.2;margin-top:4px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.badge-pill{display:inline-flex;align-items:center;gap:6px;background:#132238;border:1px solid #27405f;color:#bae6fd;padding:6px 12px;border-radius:999px;font-size:.83rem;font-weight:600}
+.section-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:1.2rem;font-weight:750}
+.search-wrap{margin:0 0 18px}
+.search-wrap input{max-width:420px}
+.faq{margin-top:10px}
+.faq details{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:650;color:#e6edf7}
+.faq p{color:var(--muted);margin:8px 0 0;font-size:.94rem}
+.ad-slot{margin:22px 0;text-align:center;min-height:0}
+.ad-slot:empty{display:none}
+.ad-slot ins,.ad-slot img,.ad-slot iframe{max-width:100%}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.89rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#162235;color:#cbd5e1}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700}
+.b-ok{background:#14532d;color:#86efac}
+.b-bad{background:#7f1d1d;color:#fca5a5}
+.b-warn{background:#78350f;color:#fcd34d}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+code{background:#0f172a;border:1px solid var(--border);padding:1px 6px;border-radius:6px;font-size:.86em}
+@media(max-width:620px){
+  .row,.row3{grid-template-columns:1fr}
+  h1{font-size:1.55rem}
+  .btn-group .btn{flex:1 1 100%}
+  .wrap{padding:14px 14px 56px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="../../index.html">♟ MyFactory Tools</a>
-    <nav class="nav">
-      <a href="../../index.html">Головна</a>
-      <a href="../../dashboard.html">Панель</a>
-    </nav>
-  </header>
+  <header class="top"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="2" y="3" width="28" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+<path d="M9 10h14M9 16h14M9 22h8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="22.5" cy="22" r="2.2" fill="#22c55e"/>
+</svg><span>MyFactory · Інструменти</span></a>
+  <nav class="nav"><a href="../../index.html">Головна</a><a href="../../dashboard.html">Панель</a></nav></header>
+  <div class="ad-slot" data-ad-slot="top"></div>
   <h1>Очищувач субтитрів SRT</h1>
 <p class="lead">Видаляє HTML-теги, зайві пробіли та порожні блоки з файлу субтитрів .srt.</p>
 <div class="card">
@@ -54,25 +96,32 @@ canvas{max-width:100%;background:#0f172a;border:1px solid var(--border);border-r
   <input type="file" id="file" accept=".srt,text/plain">
   <label>Або встав текст SRT</label>
   <textarea id="input" placeholder="1&#10;00:00:01,000 --> 00:00:03,000&#10;<i>Привіт, світ!</i>"></textarea>
-  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+  <div class="btn-group">
     <button class="btn" onclick="clean()">Очистити</button>
+    <button class="btn secondary" onclick="fillExample()">Заповнити прикладом</button>
     <button class="btn secondary" onclick="copyOut()">Копіювати</button>
     <button class="btn secondary" onclick="downloadOut()">Завантажити .srt</button>
   </div>
   <label>Очищений результат</label>
   <pre class="result" id="out">Тут з’явиться чистий SRT…</pre>
 </div>
+<div class="ad-slot" data-ad-slot="inArticle"></div>
+<div class="card faq"><h2>Часті питання та як користуватися</h2><details><summary>Що робить очищувач субтитрів?</summary><p>Видаляє HTML-теги (<i>, <b>, <font> тощо), службові теги ASS/SSA у фігурних дужках, зайві пробіли та порожні блоки.</p></details><details><summary>Чи можна вставити текст без файлу?</summary><p>Так, просто вставте вміст .srt у текстове поле і натисніть «Очистити».</p></details><details><summary>Чи зберігається оригінальний файл?</summary><p>Так, інструмент створює новий файл cleaned.srt для завантаження і не змінює ваш оригінал.</p></details></div>
 <script>
 function clean(){
   let t=document.getElementById('input').value;
   if(!t.trim()){document.getElementById('out').textContent='Порожній ввід';return;}
   t=t.replace(/<[^>]+>/g,'');
-  t=t.replace(/\{\\[^}]+\\}/g,'');
+  t=t.replace(/\{[^}]+\}/g,'');
   const blocks=t.split(/\r?\n\s*\r?\n+/).map(b=>{
     const lines=b.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim());
     return lines.join('\n').trim();
   }).filter(b=>b.length>0);
   document.getElementById('out').textContent=blocks.join('\n\n')+'\n';
+}
+function fillExample(){
+  document.getElementById('input').value='1\n00:00:01,000 --> 00:00:03,500\n<i>Привіт,   це тестовий   субтитр!</i>\n\n2\n00:00:04,000 --> 00:00:06,000\n<font color="#ffffff">Другий рядок</font>\n\n\n';
+  clean();
 }
 document.getElementById('file').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f)return;
@@ -86,11 +135,9 @@ function downloadOut(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cleaned.srt'; a.click();
 }
 </script>
-  <div class="ad-slot">Рекламне місце (AdSense / партнерські посилання — додамо після запуску трафіку)</div>
-  <footer>
-    <span>© 2026 MyFactory Tools</span>
-    <span><a href="../../privacy.html">Конфіденційність</a> · <a href="../../about.html">Про сайт</a></span>
-  </footer>
+  <div class="ad-slot" data-ad-slot="bottom"></div>
+  <footer><span>© 2026 MyFactory · Інструменти</span><span><a href="../../privacy.html">Конфіденційність</a> · <a href="../../about.html">Про сайт</a></span></footer>
 </div>
+<script src="../../ad_config.js"></script>
 </body>
 </html>
