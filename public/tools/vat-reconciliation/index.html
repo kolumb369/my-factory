@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звірка ПН/РК та квитанцій — MyFactory Tools</title>
+<meta name="description" content="Пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. Обробка файлів локально у браузері.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Звірка ПН/РК та квитанцій","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
+<style>
+:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.nav a{margin-left:14px;font-size:.95rem}
+h1{font-size:1.8rem;margin:8px 0 10px}
+h2{font-size:1.3rem;margin:18px 0 10px}
+h3{margin:0 0 8px;font-size:1.1rem}
+p.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+.tool-card:hover{border-color:var(--accent)}
+.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem;text-align:center}
+.btn:hover{background:#1d4ed8;text-decoration:none}
+.btn.secondary{background:#334155}.btn.secondary:hover{background:#475569}
+label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.result{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.88rem;max-height:320px;overflow:auto}
+.stat{font-size:1.7rem;font-weight:800;color:var(--ok)}
+.ad-slot{margin-top:28px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:#64748b;font-size:.85rem}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1e293b;color:#cbd5e1}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700}
+.b-ok{background:#14532d;color:#86efac}
+.b-bad{background:#7f1d1d;color:#fca5a5}
+.b-warn{background:#78350f;color:#fcd34d}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">♟ MyFactory Tools</a>
+    <nav class="nav">
+      <a href="../index.html">Головна</a>
+      <a href="../dashboard.html">Панель</a>
+    </nav>
+  </header>
+  <h1>Звірка ПН/РК та квитанцій</h1>
+<p class="lead">Встав два списки: реєстр податкових накладних (А) та квитанції/статуси (Б). Інструмент знайде ПН без квитанцій, заблоковані та дублікати. Дані не покидають браузер.</p>
+<div class="card">
+  <div class="row">
+    <div>
+      <label>Список А — ПН/РК (формат: номер; сума)</label>
+      <textarea id="listA" placeholder="ПН001; 12000&#10;ПН002; 8500&#10;ПН003; 4300"></textarea>
+      <input type="file" id="fileA" accept=".csv,.txt" style="margin-top:8px">
+    </div>
+    <div>
+      <label>Список Б — квитанції / статуси (формат: номер; статус)</label>
+      <textarea id="listB" placeholder="ПН001; Квитанція 1&#10;ПН002; Заблоковано"></textarea>
+      <input type="file" id="fileB" accept=".csv,.txt" style="margin-top:8px">
+    </div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" onclick="checkReconciliation()">Перевірити</button>
+    <button class="btn secondary" onclick="downloadVatCsv()">Завантажити CSV</button>
+  </div>
+  <div id="summary" class="result" style="display:none"></div>
+  <div id="tableWrap" style="overflow:auto"></div>
+  <p class="note">Формат рядка: <code>номер; сума</code> для А і <code>номер; статус</code> для Б. Підтримуються також кома або табуляція як роздільник.</p>
+</div>
+<script>
+let vatRows = [];
+function parseLines(txt){
+  return txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l).map(l=>{
+    const parts = l.split(/[;\t,]+/).map(x=>x.trim());
+    const num = (parts[0]||'').toUpperCase().replace(/\s+/g,'');
+    const rest = parts.slice(1).join(' ');
+    return {num, rest};
+  }).filter(x=>x.num);
+}
+function checkReconciliation(){
+  const A = parseLines(document.getElementById('listA').value);
+  const B = parseLines(document.getElementById('listB').value);
+  const mapA = {};
+  A.forEach(x=>{ if(!mapA[x.num]) mapA[x.num]=[]; mapA[x.num].push(x); });
+  const mapB = {};
+  B.forEach(x=>{ mapB[x.num] = x.rest || 'Є квитанція'; });
+
+  vatRows = [];
+  Object.keys(mapA).forEach(num=>{
+    const items = mapA[num];
+    const statusB = mapB[num] || '';
+    const low = statusB.toLowerCase();
+    let status = 'OK', badge = 'b-ok', rec = 'Усе гаразд';
+    if(items.length > 1){ status='Дублікат у А'; badge='b-warn'; rec='Перевірте повторне реєстрування ПН'; }
+    else if(!mapB[num]){ status='Немає квитанції'; badge='b-bad'; rec='Подати пояснення / перевірити Електронний кабінет'; }
+    else if(low.includes('блок') || low.includes('відмов') || low.includes('помилк')){ status='Заблоковано / відмова'; badge='b-bad'; rec='Готувати пакет документів на розблокування'; }
+    vatRows.push({num, amount: items[0].rest || '—', qty: items.length, status, badge, rec});
+  });
+
+  const total = vatRows.length;
+  const noReceipt = vatRows.filter(r=>r.status==='Немає квитанції').length;
+  const blocked = vatRows.filter(r=>r.status.includes('Блок')).length;
+  const dup = vatRows.filter(r=>r.status.includes('Дублікат')).length;
+
+  const sum = document.getElementById('summary');
+  sum.style.display='block';
+  sum.innerHTML = `Всього ПН у списку А: ${total}\nБез квитанції: ${noReceipt}\nЗаблоковано/відмова: ${blocked}\nДублікатів: ${dup}`;
+
+  const html = `<table><thead><tr><th>ПН/РК</th><th>Сума / дані</th><th>К-сть</th><th>Статус</th><th>Рекомендація</th></tr></thead><tbody>${
+    vatRows.map(r=>`<tr><td>${r.num}</td><td>${r.amount}</td><td>${r.qty}</td><td><span class="badge ${r.badge}">${r.status}</span></td><td>${r.rec}</td></tr>`).join('')
+  }</tbody></table>`;
+  document.getElementById('tableWrap').innerHTML = html;
+}
+function downloadVatCsv(){
+  if(!vatRows.length){ alert('Спочатку натисніть Перевірити'); return; }
+  const lines = ['Номер;Сума;К-сть;Статус;Рекомендація', ...vatRows.map(r=>`${r.num};${r.amount};${r.qty};${r.status};${r.rec}`)];
+  const blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='vat_reconciliation.csv'; a.click();
+}
+function loadFile(inputId, targetId){
+  const f=document.getElementById(inputId).files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{ document.getElementById(targetId).value=r.result; }; r.readAsText(f,'utf-8');
+}
+document.getElementById('fileA').addEventListener('change', ()=>loadFile('fileA','listA'));
+document.getElementById('fileB').addEventListener('change', ()=>loadFile('fileB','listB'));
+</script>
+  <div class="ad-slot">Рекламне місце (AdSense / партнерські посилання)</div>
+  <footer>
+    <span>© 2026 MyFactory Tools</span>
+    <span><a href="../privacy.html">Конфіденційність</a> · <a href="../about.html">Про сайт</a></span>
+  </footer>
+</div>
+</body>
+</html>

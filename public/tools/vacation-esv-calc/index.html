@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор перехідних відпускних та ЄСВ — MyFactory Tools</title>
+<meta name="description" content="Розподіл відпускних між місяцями, перевірка бази ЄСВ та доплати до МЗП.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор перехідних відпускних та ЄСВ","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
+<style>
+:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:24px}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
+.nav a{margin-left:14px;font-size:.95rem}
+h1{font-size:1.8rem;margin:8px 0 10px}
+h2{font-size:1.3rem;margin:18px 0 10px}
+h3{margin:0 0 8px;font-size:1.1rem}
+p.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s}
+.tool-card:hover{border-color:var(--accent)}
+.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:.95rem;text-align:center}
+.btn:hover{background:#1d4ed8;text-decoration:none}
+.btn.secondary{background:#334155}.btn.secondary:hover{background:#475569}
+label{display:block;font-size:.9rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit}
+textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.result{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.88rem;max-height:320px;overflow:auto}
+.stat{font-size:1.7rem;font-weight:800;color:var(--ok)}
+.ad-slot{margin-top:28px;padding:14px;border:1px dashed var(--border);border-radius:12px;text-align:center;color:#64748b;font-size:.85rem}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1e293b;color:#cbd5e1}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700}
+.b-ok{background:#14532d;color:#86efac}
+.b-bad{background:#7f1d1d;color:#fca5a5}
+.b-warn{background:#78350f;color:#fcd34d}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">♟ MyFactory Tools</a>
+    <nav class="nav">
+      <a href="../index.html">Головна</a>
+      <a href="../dashboard.html">Панель</a>
+    </nav>
+  </header>
+  <h1>Калькулятор перехідних відпускних, ЄСВ та МЗП</h1>
+<p class="lead">Розподіл відпускних між двома місяцями, розрахунок ЄСВ і доплати до мінімальної зарплати.</p>
+<div class="card">
+  <div class="row">
+    <div>
+      <h3>Місяць 1</h3>
+      <label>Назва</label><input id="m1name" value="Грудень 2026">
+      <label>Зарплата / інші доходи (грн)</label><input id="m1sal" type="number" value="0">
+      <label>Відпускні за цей місяць (грн)</label><input id="m1vac" type="number" value="0">
+      <label>МЗП (грн)</label><input id="m1mzp" type="number" value="8000">
+    </div>
+    <div>
+      <h3>Місяць 2</h3>
+      <label>Назва</label><input id="m2name" value="Січень 2027">
+      <label>Зарплата / інші доходи (грн)</label><input id="m2sal" type="number" value="0">
+      <label>Відпускні за цей місяць (грн)</label><input id="m2vac" type="number" value="0">
+      <label>МЗП (грн)</label><input id="m2mzp" type="number" value="8647">
+    </div>
+  </div>
+  <label>Ставка ЄСВ (%)</label><input id="esvRate" type="number" value="22" step="0.1">
+  <div style="margin-top:12px"><button class="btn" onclick="calcVac()">Розрахувати</button></div>
+  <div id="vacOut" class="result">Тут з’явиться розрахунок…</div>
+</div>
+<script>
+function calcMonth(name, sal, vac, mzp, rate){
+  const base = sal + vac;
+  const minBase = mzp;
+  const topUp = Math.max(0, minBase - base);
+  const esvBase = Math.max(base, minBase);
+  const esv = esvBase * (rate/100);
+  return {name, sal, vac, base, mzp, topUp, esvBase, esv};
+}
+function calcVac(){
+  const rate = +document.getElementById('esvRate').value || 22;
+  const rows = [
+    calcMonth(document.getElementById('m1name').value, +document.getElementById('m1sal').value||0, +document.getElementById('m1vac').value||0, +document.getElementById('m1mzp').value||0, rate),
+    calcMonth(document.getElementById('m2name').value, +document.getElementById('m2sal').value||0, +document.getElementById('m2vac').value||0, +document.getElementById('m2mzp').value||0, rate)
+  ];
+  let txt = 'Місяць | База (зп+відп.) | МЗП | Доплата до МЗП | База ЄСВ | ЄСВ\n';
+  txt += '------------------------------------------------------------\n';
+  rows.forEach(r=>{
+    txt += `${r.name} | ${r.base.toFixed(2)} | ${r.mzp.toFixed(2)} | ${r.topUp.toFixed(2)} | ${r.esvBase.toFixed(2)} | ${r.esv.toFixed(2)}\n`;
+  });
+  const totalEsv = rows.reduce((a,r)=>a+r.esv,0);
+  txt += '\nВсього ЄСВ до сплати: ' + totalEsv.toFixed(2) + ' грн';
+  document.getElementById('vacOut').textContent = txt;
+}
+</script>
+  <div class="ad-slot">Рекламне місце (AdSense / партнерські посилання)</div>
+  <footer>
+    <span>© 2026 MyFactory Tools</span>
+    <span><a href="../privacy.html">Конфіденційність</a> · <a href="../about.html">Про сайт</a></span>
+  </footer>
+</div>
+</body>
+</html>
