@@ -1,122 +1,51 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Головна — MyFactory · Інструменти</title>
-<meta name="description" content="Безкоштовні онлайн-інструменти для бухгалтерів, підприємців та роботи з файлами.">
-<meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Головна", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"}}</script>
-
-<style>
-:root{
-  --bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#2b3a52;
-  --text:#e6edf7;--muted:#a3b3c9;--accent:#38bdf8;--accent2:#2563eb;
-  --ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--radius:16px;
-}
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Головна — MyFactory · Інструменти</title><meta name="description" content="Безкоштовні онлайн-інструменти 2026."><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+:root{--bg:#0b1120;--card:#111827;--card2:#1e293b;--border:#2b3a52;--text:#e6edf7;--muted:#a3b3c9;--accent:#38bdf8;--accent2:#2563eb;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--radius:16px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#16233b 0%,var(--bg) 55%);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:18px 16px 64px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 16px;border-bottom:1px solid var(--border);margin-bottom:26px;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:.2px;color:#fff}
-.brand:hover{text-decoration:none}
-.brand svg{width:26px;height:26px;flex:0 0 auto}
-.nav{display:flex;gap:14px;align-items:center}
-.nav a{font-size:.95rem;color:var(--accent);font-weight:500}
-h1{font-size:1.85rem;line-height:1.22;margin:6px 0 10px;letter-spacing:-.3px}
-h2{font-size:1.25rem;margin:22px 0 10px}
-h3{margin:0 0 8px;font-size:1.08rem}
-p.lead{color:var(--muted);margin:0 0 20px;font-size:1.02rem}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#16233b 0%,var(--bg) 55%);color:var(--text);line-height:1.55}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 16px;border-bottom:1px solid var(--border);margin-bottom:24px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:#fff}
+.nav a{margin-left:14px;color:var(--accent);font-size:.95rem}
+h1{font-size:1.8rem;margin:6px 0 10px} h2{font-size:1.25rem;margin:20px 0 10px} h3{margin:0 0 8px;font-size:1.08rem}
+p.lead{color:var(--muted);margin:0 0 18px}
 .card{background:linear-gradient(180deg,#131c2e 0%,#101827 100%);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
-.tool-card{background:linear-gradient(180deg,#131c2e 0%,#101827 100%);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 8px 22px -12px rgba(0,0,0,.6)}
-.tool-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(56,189,248,.28)}
-.tool-card p{margin:0 0 14px;color:var(--muted);font-size:.94rem}
-.btn{display:inline-block;background:var(--accent2);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:650;cursor:pointer;font-size:.94rem;text-align:center;transition:background .15s,transform .1s}
-.btn:hover{background:#1d4ed8;text-decoration:none;color:#fff}
-.btn:active{transform:translateY(1px)}
-.btn.secondary{background:#263449;color:#dbe7f7}
-.btn.secondary:hover{background:#33455f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tool-card{background:linear-gradient(180deg,#131c2e 0%,#101827 100%);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.btn{display:inline-block;background:var(--accent2);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:650;cursor:pointer;font-size:.94rem;text-align:center}
+.btn:hover{background:#1d4ed8} .btn.secondary{background:#263449;color:#dbe7f7}
 .btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px;font-weight:500}
-input,textarea,select{width:100%;background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;font-family:inherit;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
-input[type=file]{padding:8px;font-size:.88rem;color:var(--muted)}
-textarea{min-height:130px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.87rem}
+label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.result{background:#0b1322;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;margin-top:14px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.87rem;max-height:340px;overflow:auto}
-.stat{font-size:1.8rem;font-weight:800;color:var(--ok);line-height:1.2;margin-top:4px}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
-.badge-pill{display:inline-flex;align-items:center;gap:6px;background:#132238;border:1px solid #27405f;color:#bae6fd;padding:6px 12px;border-radius:999px;font-size:.83rem;font-weight:600}
-.section-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:1.2rem;font-weight:750}
-.search-wrap{margin:0 0 18px}
-.search-wrap input{max-width:420px}
-.faq{margin-top:10px}
 .faq details{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:650;color:#e6edf7}
-.faq p{color:var(--muted);margin:8px 0 0;font-size:.94rem}
-.ad-slot{margin:22px 0;text-align:center;min-height:0}
-.ad-slot:empty{display:none}
-.ad-slot ins,.ad-slot img,.ad-slot iframe{max-width:100%}
-footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.89rem}
-th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#162235;color:#cbd5e1}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700}
-.b-ok{background:#14532d;color:#86efac}
-.b-bad{background:#7f1d1d;color:#fca5a5}
-.b-warn{background:#78350f;color:#fcd34d}
-.note{font-size:.85rem;color:var(--muted);margin-top:10px}
-code{background:#0f172a;border:1px solid var(--border);padding:1px 6px;border-radius:6px;font-size:.86em}
-@media(max-width:620px){
-  .row,.row3{grid-template-columns:1fr}
-  h1{font-size:1.55rem}
-  .btn-group .btn{flex:1 1 100%}
-  .wrap{padding:14px 14px 56px}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect x="2" y="3" width="28" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-<path d="M9 10h14M9 16h14M9 22h8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="22.5" cy="22" r="2.2" fill="#22c55e"/>
-</svg><span>MyFactory · Інструменти</span></a>
-  <nav class="nav"><a href="index.html">Головна</a><a href="dashboard.html">Панель</a></nav></header>
-  <div class="ad-slot" data-ad-slot="top"></div>
-  
-<h1>Корисні браузерні інструменти</h1>
-<p class="lead">Безкоштовні інструменти для бухгалтерів, підприємців та роботи з файлами. Усе працює локально у вашому браузері.</p>
-<div class="badges">
-  <span class="badge-pill">✓ Безкоштовно</span>
-  <span class="badge-pill">🔒 Дані не покидають пристрій</span>
-  <span class="badge-pill">⚡ Без реєстрації</span>
-</div>
-<div class="search-wrap">
-  <input id="search" type="search" placeholder="Пошук інструмента (напр. ПН, ЄСВ, CSV)…" oninput="filterCards(this.value)">
-</div>
-<div class="section-title">📊 Бухгалтерія та податки</div>
-<div class="grid"><div class="tool-card" data-search="звірка пн/рк та квитанцій пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. обробка файлів локально у браузері."><div><h3>Звірка ПН/РК та квитанцій</h3><p>Пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. Обробка файлів локально у браузері.</p></div><a class="btn" href="tools/vat-reconciliation/index.html">Відкрити інструмент →</a></div><div class="tool-card" data-search="калькулятор перехідних відпускних та єсв розподіл відпускних між місяцями, перевірка бази єсв та доплати до мзп."><div><h3>Калькулятор перехідних відпускних та ЄСВ</h3><p>Розподіл відпускних між місяцями, перевірка бази ЄСВ та доплати до МЗП.</p></div><a class="btn" href="tools/vacation-esv-calc/index.html">Відкрити інструмент →</a></div><div class="tool-card" data-search="калькулятор лікарняних і дедлайнів пфу розрахунок виплати за стажем, перші 5 днів роботодавцем, решта пфу, орієнтовний дедлайн заяви-розрахунку."><div><h3>Калькулятор лікарняних і дедлайнів ПФУ</h3><p>Розрахунок виплати за стажем, перші 5 днів роботодавцем, решта ПФУ, орієнтовний дедлайн заяви-розрахунку.</p></div><a class="btn" href="tools/sick-leave-calc/index.html">Відкрити інструмент →</a></div></div>
-<div class="section-title">🗂 Файли, тексти та розрахунки</div>
-<div class="grid"><div class="tool-card" data-search="конвертер csv у json завантаж csv — отримай json із коректним парсингом лапок і ком. працює офлайн у браузері."><div><h3>Конвертер CSV у JSON</h3><p>Завантаж CSV — отримай JSON із коректним парсингом лапок і ком. Працює офлайн у браузері.</p></div><a class="btn" href="tools/csv-to-json/index.html">Відкрити інструмент →</a></div><div class="tool-card" data-search="очищувач субтитрів srt прибирає html-теги та порожні блоки з файлів .srt прямо у браузері. файли не завантажуються на сервер."><div><h3>Очищувач субтитрів SRT</h3><p>Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.</p></div><a class="btn" href="tools/srt-cleaner/index.html">Відкрити інструмент →</a></div><div class="tool-card" data-search="калькулятор розкрою фанери введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки."><div><h3>Калькулятор розкрою фанери</h3><p>Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.</p></div><a class="btn" href="tools/plywood-cut/index.html">Відкрити інструмент →</a></div></div>
-<script>
-function filterCards(q){
-  q=(q||'').trim().toLowerCase();
-  document.querySelectorAll('.tool-card').forEach(function(el){
-    var txt=el.getAttribute('data-search')||'';
-    el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-  });
-}
-</script>
-
-  <div class="ad-slot" data-ad-slot="bottom"></div>
-  <footer><span>© 2026 MyFactory · Інструменти</span><span><a href="privacy.html">Конфіденційність</a> · <a href="about.html">Про сайт</a></span></footer>
-</div>
-<script src="ad_config.js"></script>
-</body>
-</html>
+.faq summary{cursor:pointer;font-weight:650} .faq p{color:var(--muted);margin:8px 0 0;font-size:.93rem}
+.ad-slot{margin:22px 0;text-align:center} .ad-slot:empty{display:none}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.stream-btn{position:fixed;top:14px;right:14px;z-index:9999;background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:800;font-size:.9rem;box-shadow:0 4px 20px rgba(239,68,68,.55)}
+body.stream .stream-btn{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.result-card{background:linear-gradient(135deg,#1e3a8a 0%,#312e81 55%,#4c1d95 100%);border:2px solid #38bdf8;text-align:center;padding:28px 20px;box-shadow:0 0 50px -12px rgba(56,189,248,.65)}
+.result-label{font-size:.88rem;color:#bae6fd;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;margin-bottom:10px}
+.result-total{font-size:3.2rem;font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff 0%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#38bdf8;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.result-total.flash{animation:flashPulse .45s ease-out}
+@keyframes flashPulse{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.result-sub{font-size:1rem;color:#cbd5e1;margin-top:8px;font-weight:600}
+.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.bd-item{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.bd-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.bd-value{font-size:1.05rem;font-weight:800;color:#e6edf7;margin-top:3px;font-variant-numeric:tabular-nums}
+body.stream .wrap{padding:8px;max-width:100%}
+body.stream header.top,body.stream h1,body.stream .lead,body.stream .faq,body.stream footer,body.stream .ad-slot,body.stream .note{display:none !important}
+body.stream .card{padding:10px;margin-bottom:8px;border-radius:12px}
+body.stream .result-card{padding:22px 12px;border-width:2px}
+body.stream .result-total{font-size:4.5rem;letter-spacing:-2px}
+body.stream .result-sub{font-size:1rem}
+body.stream input,body.stream select{padding:9px 10px;font-size:1.05rem;font-weight:600}
+body.stream label{font-size:.72rem;margin:4px 0 2px}
+body.stream .row,body.stream .row3{gap:6px}
+body.stream .breakdown{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+@media(max-width:640px){.row,.row3{grid-template-columns:1fr}.btn-group .btn{flex:1 1 100%}.result-total{font-size:2.6rem}}
+</style></head><body><button class="stream-btn" onclick="toggleStream()">🎬 Стрім</button><div class="wrap"><header class="top"><a class="brand" href="../../index.html">♟ MyFactory · Інструменти</a><nav class="nav"><a href="../../index.html">Головна</a><a href="../../dashboard.html">Панель</a></nav></header><div class="ad-slot" data-ad-slot="top"></div><h1>Корисні браузерні інструменти</h1><p class="lead">Безкоштовні інструменти для бухгалтерів, підприємців та авто. Дані не покидають пристрій.</p><div class="grid"><div class="tool-card"><div><h3>Калькулятор розмитнення авто 2026</h3><p>Live-розрахунок мита, акцизу, ПДВ та пенсійного збору 2026. Режим стріму, пресети, копіювання в чат.</p></div><a class="btn" href="tools/car-customs-2026/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Конвертер CSV у JSON</h3><p>Завантаж CSV — отримай JSON із коректним парсингом лапок і ком. Працює офлайн у браузері.</p></div><a class="btn" href="tools/csv-to-json/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Калькулятор податків ФОП 2026</h3><p>Live-розрахунок ЄП, ВЗ та ЄСВ для 1, 2, 3 групи. Режим стріму, пресети, ліміти та штрафи.</p></div><a class="btn" href="tools/fop-tax-2026/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Калькулятор розкрою фанери</h3><p>Введи розмір листа та деталі — отримай потрібну кількість листів і просту схему розкладки.</p></div><a class="btn" href="tools/plywood-cut/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Калькулятор лікарняних і дедлайнів ПФУ</h3><p>Розрахунок виплати за стажем, перші 5 днів роботодавцем, решта ПФУ, орієнтовний дедлайн заяви-розрахунку.</p></div><a class="btn" href="tools/sick-leave-calc/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Очищувач субтитрів SRT</h3><p>Прибирає HTML-теги та порожні блоки з файлів .srt прямо у браузері. Файли не завантажуються на сервер.</p></div><a class="btn" href="tools/srt-cleaner/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Калькулятор перехідних відпускних та ЄСВ</h3><p>Розподіл відпускних між місяцями, перевірка бази ЄСВ та доплати до МЗП.</p></div><a class="btn" href="tools/vacation-esv-calc/index.html">Відкрити →</a></div><div class="tool-card"><div><h3>Звірка ПН/РК та квитанцій</h3><p>Пошук податкових накладних без квитанцій, заблокованих та дублікатів у реєстрі. Обробка файлів локально у браузері.</p></div><a class="btn" href="tools/vat-reconciliation/index.html">Відкрити →</a></div></div><div class="ad-slot" data-ad-slot="bottom"></div><footer><span>© 2026 MyFactory · Інструменти</span><span><a href="../../privacy.html">Конфіденційність</a> · <a href="../../about.html">Про сайт</a></span></footer></div><script src="../../ad_config.js"></script><script>function toggleStream(){document.body.classList.toggle("stream");var b=document.querySelector(".stream-btn");if(document.body.classList.contains("stream")){b.textContent="✖ Вийти";}else{b.textContent="🎬 Стрім";}}if(window.Telegram&&window.Telegram.WebApp){var tg=window.Telegram.WebApp;tg.ready();tg.expand();}</script></body></html>
