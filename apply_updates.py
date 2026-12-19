@@ -712,7 +712,7 @@ def render_cards(items):
 acc_items = [t for t in all_meta if t["category"] == "accounting"]
 file_items = [t for t in all_meta if t["category"] == "files"]
 
-home_body = f"""
+home_body = """
 <h1>Корисні браузерні інструменти</h1>
 <p class="lead">Безкоштовні інструменти для бухгалтерів, підприємців та роботи з файлами. Усе працює локально у вашому браузері.</p>
 <div class="badges">
@@ -737,6 +737,7 @@ function filterCards(q){
 }
 </script>
 """
+.replace("{render_cards(acc_items)}", render_cards(acc_items)).replace("{render_cards(file_items)}", render_cards(file_items))
 open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(
     page_shell("Головна", "Безкоштовні онлайн-інструменти для бухгалтерів, підприємців та роботи з файлами.", home_body)
 )
