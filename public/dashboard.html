@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель власника — MyFactory</title>
+<style>
+body{font-family:system-ui,Arial;max-width:860px;margin:0 auto;padding:20px;background:#0b1120;color:#e2e8f0}
+.card{background:#1e293b;border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.big{font-size:1.8rem;font-weight:700;color:#4ade80}
+a{color:#38bdf8}
+li{margin:8px 0}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<h1>Панель власника</h1>
+<p><a href="index.html">← На сайт</a></p>
+
+<div class="grid">
+  <div class="card"><div>Всього інструментів</div><div class="big" id="total">…</div></div>
+  <div class="card"><div>Дохід (USD)</div><div class="big" id="earned">…</div></div>
+  <div class="card"><div>Оновлено</div><div id="updated" style="margin-top:8px">…</div></div>
+</div>
+
+<div class="card">
+  <h2>Згенеровані інструменти</h2>
+  <ul id="tools"></ul>
+</div>
+
+<div class="card">
+  <h2>Фінанси</h2>
+  <p id="finNote"></p>
+  <small>Пізніше сюди можна підключити AdSense API або вписувати суму вручну у <code>data.json</code>.</small>
+</div>
+
+<script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+  document.getElementById('total').innerText = d.total_tools;
+  document.getElementById('earned').innerText = '$' + (d.earnings?.total_usd ?? 0).toFixed(2);
+  document.getElementById('updated').innerText = d.updated;
+  document.getElementById('finNote').innerText = d.earnings?.note || '';
+  const ul = document.getElementById('tools');
+  ul.innerHTML = (d.tools||[]).map(t =>
+    `<li><a href="tools/${t.slug}/index.html">${t.title}</a> <small>(${t.date})</small><br><small>${t.desc}</small></li>`
+  ).join('') || '<li>Ще немає інструментів</li>';
+}).catch(e=>{
+  document.getElementById('total').innerText='помилка';
+  console.error(e);
+});
+</script>
+</body>
+</html>
