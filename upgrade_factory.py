@@ -41,7 +41,7 @@ canvas{max-width:100%;background:#0f172a;border:1px solid var(--border);border-r
 """
 
 def page_shell(title, desc, body, is_tool=False):
-    nav_prefix = "../" if is_tool else ""
+    nav_prefix = "../../" if is_tool else ""
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>

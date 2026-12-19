@@ -56,13 +56,13 @@ main{{background:#1e293b;padding:16px;border-radius:12px;margin:16px 0}}
 </style>
 </head>
 <body>
-<nav><a href="../index.html">← На головну</a> | <a href="../dashboard.html">Панель</a></nav>
+<nav><a href="../../index.html">← На головну</a> | <a href="../../dashboard.html">Панель</a></nav>
 <h1>{html.escape(title)}</h1>
 <p>{html.escape(desc)}</p>
 <div class="ad-slot">Рекламний блок (AdSense / партнерки)</div>
 {fragment}
 <footer style="margin-top:40px;font-size:.85rem">
-<a href="../privacy.html">Політика конфіденційності</a> | <a href="../about.html">Про сайт</a>
+<a href="../../privacy.html">Політика конфіденційності</a> | <a href="../../about.html">Про сайт</a>
 </footer>
 </body>
 </html>"""

@@ -49,7 +49,7 @@ th{background:#1e293b;color:#cbd5e1}
 """
 
 def page_shell(title, desc, body, is_tool=False):
-    nav_prefix = "../" if is_tool else ""
+    nav_prefix = "../../" if is_tool else ""
     return f"""<!DOCTYPE html>
 <html lang="uk">
 <head>
