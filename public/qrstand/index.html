@@ -4,42 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>QRStand — QR-меню та 3D-підставки для кав'ярень в Україні</title>
-<meta name="description" content="QRStand — безкоштовне QR-меню для кав'ярень, ресторанів і барів. Створи меню за 5 хвилин. Платиш лише за 3D-підставку з QR-кодом і логотипом. Доставка Новою Поштою по всій Україні.">
-<meta name="keywords" content="QR меню, QR-меню для кав'ярні, безкоштовне меню, 3D підставка QR, електронне меню Україна, QR код на стіл">
+<meta name="description" content="QRStand — безкоштовне QR-меню для кав'ярень, ресторанів і барів. 3 стилі дизайну. Платиш лише за 3D-підставку з QR-кодом і логотипом.">
 <meta property="og:title" content="QRStand — QR-меню для кав'ярень">
 <meta property="og:description" content="Безкоштовне QR-меню + 3D-підставка з твоїм логотипом. Меню без підписки назавжди.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kolumb369.github.io/my-factory/qrstand/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a0e1a%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2760%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%2338bdf8%27 font-family=%27Arial%27%3EQ%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QRStand","description":"Безкоштовне QR-меню для кав'ярень + 3D-підставка з QR-кодом","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"url":"https://kolumb369.github.io/my-factory/qrstand/"}</script>
 <style>
 :root{--bg:#0a0e1a;--bg2:#0f172a;--panel:#131c2e;--border:#1e3152;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#2563eb;--green:#22c55e;--amber:#f59e0b;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(900px 450px at 50% -10%,#1e3a5f 0%,var(--bg) 65%);color:var(--text);line-height:1.5;min-height:100vh}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
 .view{display:none}.view.active{display:block}
 .topnav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--border)}
 .logo{font-weight:900;font-size:1.25rem;background:linear-gradient(135deg,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .navlinks a{color:var(--accent);text-decoration:none;margin-left:16px;font-size:.95rem}
 .navlinks a:hover{text-decoration:underline}
-.hero{max-width:700px;margin:0 auto;padding:70px 24px 50px;text-align:center}
-.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin-bottom:24px;background:linear-gradient(180deg,#fff 0%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900}
-.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:32px}
 .btn-primary{display:inline-block;padding:16px 36px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;text-decoration:none;border-radius:12px;font-weight:700;font-size:1.05rem;box-shadow:0 8px 32px rgba(56,189,248,.4);transition:all .2s;border:none;cursor:pointer}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(56,189,248,.55)}
 .btn-secondary{display:inline-block;padding:12px 24px;background:var(--panel);color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .15s}
 .btn-secondary:hover{border-color:var(--accent)}
-.hero-note{font-size:.85rem;color:var(--muted);margin-top:16px}
-.steps{max-width:1000px;margin:60px auto;padding:0 24px}
-.steps h2{font-size:2rem;text-align:center;margin-bottom:40px;font-weight:800}
-.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+input,textarea,select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.95rem;outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--accent)}
+
+/* LANDING */
+.hero{max-width:740px;margin:0 auto;padding:80px 24px 60px;text-align:center}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.05;margin-bottom:24px;background:linear-gradient(180deg,#fff 0%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;letter-spacing:-1px}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:32px}
+.hero-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.hero-badge{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);color:#7dd3fc;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
+.hero-note{font-size:.85rem;color:var(--muted);margin-top:18px}
+.section{max-width:1000px;margin:60px auto;padding:0 24px}
+.section h2{font-size:2rem;text-align:center;margin-bottom:12px;font-weight:800}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:40px;font-size:1.05rem}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
 .step{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px}
 .step-num{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;margin-bottom:16px}
 .step h3{font-size:1.15rem;margin-bottom:8px}
 .step p{color:var(--muted);font-size:.95rem}
+
+/* THEME SHOWCASE on landing */
+.theme-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.showcase-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .2s}
+.showcase-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.showcase-preview{height:200px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.showcase-preview .sc-cat{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.showcase-preview .sc-item{display:flex;justify-content:space-between;padding:4px 0;font-size:.9rem;align-items:baseline}
+.showcase-body{padding:20px;border-top:1px solid var(--border)}
+.showcase-body h3{font-size:1.1rem;margin-bottom:4px}
+.showcase-body p{font-size:.85rem;color:var(--muted)}
+.sc-editorial{background:#faf8f3;color:#1a1a1a;font-family:Georgia,serif}
+.sc-editorial .sc-cat{color:#8b4513;font-family:Georgia,serif}
+.sc-editorial .sc-name{font-family:Georgia,serif;font-weight:400}
+.sc-editorial .sc-price{font-family:Georgia,serif;color:#1a1a1a}
+.sc-modern{background:#ffffff;color:#000;font-family:-apple-system,sans-serif}
+.sc-modern .sc-cat{color:#999;font-family:-apple-system,sans-serif}
+.sc-modern .sc-name{font-family:-apple-system,sans-serif;font-weight:600}
+.sc-modern .sc-price{font-family:-apple-system,sans-serif;font-weight:700;color:#000}
+.sc-dark{background:#0a0a0a;color:#f5f5f5;font-family:Georgia,serif}
+.sc-dark .sc-cat{color:#d4af37;font-family:Georgia,serif}
+.sc-dark .sc-name{font-family:-apple-system,sans-serif;font-weight:500}
+.sc-dark .sc-price{font-family:Georgia,serif;color:#d4af37}
+
 .cta{max-width:700px;margin:60px auto;padding:40px 24px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:20px}
 .cta h2{font-size:1.8rem;margin-bottom:12px;font-weight:800}
 .cta p{color:var(--muted);margin-bottom:24px}
 footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+
+/* ADMIN */
 .app-layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:24px;padding:24px}
 @media(max-width:800px){.app-layout{grid-template-columns:1fr;padding:16px}}
 .sidebar{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;height:fit-content;position:sticky;top:24px}
@@ -48,9 +80,9 @@ footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:.85rem;b
 .sidebar-btn:hover{background:var(--bg2);color:var(--text)}
 .sidebar-btn.active{background:var(--bg2);color:var(--accent);font-weight:600}
 .main-panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px}
-.section{display:none}
-.section.active{display:block}
-.section h3{font-size:1.3rem;margin-bottom:20px}
+.panel-section{display:none}
+.panel-section.active{display:block}
+.panel-section h3{font-size:1.3rem;margin-bottom:20px}
 .category{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
 .category-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .category-head h4{font-size:1.1rem}
@@ -67,139 +99,238 @@ footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:.85rem;b
 .order-option{background:var(--bg2);border:2px solid var(--border);color:var(--text);padding:16px 8px;border-radius:12px;cursor:pointer;text-align:center;font-size:.9rem;transition:all .15s;font-family:inherit}
 .order-option:hover{border-color:var(--accent)}
 .order-option.selected{border-color:var(--accent);background:#173052}
-label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
-input,textarea,select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.95rem;outline:none;font-family:inherit}
-input:focus,textarea:focus{border-color:var(--accent)}
-#view-menu{background:#fafaf5;color:#1a1a1a;min-height:100vh}
-#view-menu .topnav{background:#fff;border-color:#e5e5e0}
-#view-menu .logo{color:#8b4513;-webkit-text-fill-color:#8b4513;background:none}
-#view-menu .navlinks a{color:#8b4513}
-.menu-header{text-align:center;padding:48px 24px 32px;border-bottom:1px solid #e5e5e0;background:#fff}
-.menu-logo{width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:#f0ede5;display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden}
+
+/* THEME PICKER */
+.theme-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+.theme-option{background:var(--bg2);border:2px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;text-align:left;transition:all .15s;font-family:inherit;color:var(--text)}
+.theme-option:hover{border-color:var(--accent)}
+.theme-option.selected{border-color:var(--accent);background:#173052}
+.theme-thumb{height:100px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;padding:0 14px;margin-bottom:10px}
+.theme-thumb .tt-name{font-size:1.3rem;font-weight:700}
+.theme-thumb .tt-price{font-size:1rem;margin-top:2px}
+.theme-name{font-weight:700;font-size:.95rem}
+.theme-desc{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+/* ============ GUEST MENU BASE (variables theme-driven) ============ */
+#view-menu{background:var(--m-bg);color:var(--m-fg);min-height:100vh;transition:all .3s}
+#view-menu .topnav{background:var(--m-bg);border-color:var(--m-border)}
+#view-menu .logo{color:var(--m-accent);-webkit-text-fill-color:var(--m-accent);background:none}
+#view-menu .navlinks a{color:var(--m-accent)}
+.menu-header{text-align:var(--m-header-align,center);padding:var(--m-header-padding,64px 24px 40px);border-bottom:1px solid var(--m-border);background:var(--m-bg)}
+.menu-logo{width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:var(--m-logo-bg);display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;border:var(--m-logo-border,1px solid var(--m-border))}
 .menu-logo img{width:100%;height:100%;object-fit:cover}
-.menu-header h1{font-family:Georgia,'Times New Roman',serif;font-size:2.2rem;color:#1a1a1a;margin-bottom:8px}
-.menu-header p{color:#6b6b66;font-style:italic}
+.menu-header h1{font-family:var(--m-h-font);font-size:var(--m-title-size,2.4rem);font-weight:var(--m-h-weight,400);font-style:var(--m-h-style,italic);color:var(--m-fg);letter-spacing:var(--m-h-spacing,-0.5px);margin-bottom:8px}
+.menu-header p{font-family:var(--m-b-font);font-style:var(--m-sub-style,italic);color:var(--m-muted);font-size:var(--m-sub-size,1rem)}
 .menu-body{max-width:640px;margin:0 auto;padding:40px 24px}
-.menu-category-title{font-family:Georgia,serif;font-size:1.3rem;text-transform:uppercase;letter-spacing:2px;color:#8b4513;text-align:center;margin:40px 0 20px;font-weight:700}
+.menu-category-title{font-family:var(--m-cat-font,var(--m-h-font));font-size:var(--m-cat-size,.75rem);text-transform:var(--m-cat-transform,uppercase);letter-spacing:var(--m-cat-spacing,3px);color:var(--m-accent);text-align:var(--m-cat-align,center);margin:var(--m-cat-margin,48px 0 24px);font-weight:var(--m-cat-weight,400)}
 .menu-category-title:first-child{margin-top:0}
-.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed #e0ddd5;gap:16px}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:var(--m-item-padding,14px 0);border-bottom:var(--m-item-border,1px solid var(--m-border));gap:16px}
 .menu-item:last-child{border-bottom:none}
-.menu-item-name{font-weight:600;font-size:1.05rem;color:#1a1a1a}
-.menu-item-desc{font-size:.85rem;color:#6b6b66;margin-top:3px}
-.menu-item-price{font-weight:700;font-size:1.05rem;color:#8b4513;white-space:nowrap}
-.menu-footer{text-align:center;padding:32px 24px;border-top:1px solid #e5e5e0;color:#6b6b66;font-size:.9rem;line-height:2}
-.menu-footer a{color:#8b4513;text-decoration:none;font-weight:600}
+.menu-item-name{font-family:var(--m-b-font);font-weight:var(--m-name-weight,400);font-size:var(--m-name-size,1.1rem);color:var(--m-fg)}
+.menu-item-desc{font-family:var(--m-b-font);font-style:var(--m-desc-style,italic);font-size:.9rem;color:var(--m-muted);margin-top:3px}
+.menu-item-price{font-family:var(--m-b-font);font-weight:var(--m-price-weight,400);font-size:var(--m-price-size,1.1rem);color:var(--m-price-color,var(--m-fg));white-space:nowrap}
+.menu-footer{text-align:center;padding:32px 24px;border-top:1px solid var(--m-border);color:var(--m-muted);font-size:.9rem;line-height:2;font-family:var(--m-b-font)}
+.menu-footer a{color:var(--m-accent);text-decoration:none;font-weight:600}
+
+/* ============ THEME 1: EDITORIAL (Blue Bottle / Kinfolk) ============ */
+#view-menu.theme-editorial{
+  --m-bg:#faf8f3;--m-fg:#1a1a1a;--m-muted:#6b6b66;--m-accent:#8b4513;
+  --m-border:#e8e4d9;--m-logo-bg:#f0ede5;--m-logo-border:2px solid #d4cfc0;
+  --m-h-font:Georgia,'Playfair Display',serif;--m-b-font:Georgia,serif;
+  --m-h-weight:400;--m-h-style:italic;--m-h-spacing:-0.5px;
+  --m-title-size:2.4rem;--m-sub-style:italic;--m-sub-size:1rem;
+  --m-cat-font:Georgia,serif;--m-cat-size:.75rem;--m-cat-spacing:3px;
+  --m-cat-transform:uppercase;--m-cat-align:center;--m-cat-weight:400;
+  --m-cat-margin:48px 0 24px;
+  --m-item-padding:14px 0;--m-item-border:1px solid #e8e4d9;
+  --m-name-weight:400;--m-name-size:1.1rem;
+  --m-price-weight:400;--m-price-size:1.1rem;--m-price-color:#1a1a1a;
+  --m-desc-style:italic;
+}
+
+/* ============ THEME 2: MODERN (Apple / Stripe) ============ */
+#view-menu.theme-modern{
+  --m-bg:#ffffff;--m-fg:#000000;--m-muted:#666666;--m-accent:#000000;
+  --m-border:#f0f0f0;--m-logo-bg:#f5f5f5;--m-logo-border:none;
+  --m-h-font:-apple-system,'SF Pro Display',system-ui,sans-serif;
+  --m-b-font:-apple-system,'SF Pro Text',system-ui,sans-serif;
+  --m-h-weight:700;--m-h-style:normal;--m-h-spacing:-1.5px;
+  --m-title-size:2.5rem;--m-sub-style:normal;--m-sub-size:1.1rem;
+  --m-cat-font:-apple-system,system-ui,sans-serif;
+  --m-cat-size:.75rem;--m-cat-spacing:1.5px;
+  --m-cat-transform:uppercase;--m-cat-align:left;--m-cat-weight:600;
+  --m-cat-margin:40px 0 16px;
+  --m-item-padding:16px 0;--m-item-border:1px solid #f0f0f0;
+  --m-name-weight:600;--m-name-size:1.05rem;
+  --m-price-weight:700;--m-price-size:1.1rem;--m-price-color:#000;
+  --m-desc-style:normal;
+  --m-header-align:left;--m-header-padding:80px 24px 40px;
+}
+#view-menu.theme-modern .menu-header{max-width:640px;margin:0 auto}
+#view-menu.theme-modern .menu-logo{margin-left:0;border-radius:12px}
+
+/* ============ THEME 3: DARK (Spotify / wine bar) ============ */
+#view-menu.theme-dark{
+  --m-bg:#0a0a0a;--m-fg:#f5f5f5;--m-muted:#888888;--m-accent:#d4af37;
+  --m-border:#1f1f1f;--m-logo-bg:#1a1a1a;--m-logo-border:1px solid #d4af37;
+  --m-h-font:Georgia,serif;
+  --m-b-font:-apple-system,'SF Pro Text',system-ui,sans-serif;
+  --m-h-weight:400;--m-h-style:italic;--m-h-spacing:1px;
+  --m-title-size:2.2rem;--m-sub-style:normal;--m-sub-size:.85rem;
+  --m-cat-font:Georgia,serif;
+  --m-cat-size:.85rem;--m-cat-spacing:4px;
+  --m-cat-transform:uppercase;--m-cat-align:center;--m-cat-weight:400;
+  --m-cat-margin:48px 0 20px;
+  --m-item-padding:14px 0;--m-item-border:1px solid #1f1f1f;
+  --m-name-weight:500;--m-name-size:1.05rem;
+  --m-price-weight:600;--m-price-size:1.15rem;--m-price-color:#d4af37;
+  --m-desc-style:italic;
+}
+#view-menu.theme-dark .menu-header p{text-transform:uppercase;letter-spacing:4px;color:#d4af37;font-weight:500;margin-top:12px}
 </style>
 </head>
 <body>
 
+<!-- LANDING -->
 <div id="view-landing" class="view active">
   <nav class="topnav">
     <div class="logo">QRStand</div>
-    <div class="navlinks">
-      <a href="#app">Кабінет</a>
-      <a href="#menu">Демо-меню</a>
-    </div>
+    <div class="navlinks"><a href="#app">Кабінет</a><a href="#menu">Демо-меню</a></div>
   </nav>
-
   <section class="hero">
+    <div class="hero-badges">
+      <span class="hero-badge">🇺🇦 Зроблено в Україні</span>
+      <span class="hero-badge">✓ Меню безкоштовно назавжди</span>
+      <span class="hero-badge">✓ Без підписки</span>
+    </div>
     <h1>QR-меню для кав'ярень.<br>Безкоштовно назавжди.</h1>
-    <p>Створи меню за 5 хвилин. Гості сканують QR на столику — бачать актуальні ціни. Оновлюй меню в один клік — без передруку.</p>
+    <p>Створи меню за 5 хвилин. Обери один із 3 світових стилів. Гості сканують QR — бачать актуальне меню. Оновлюй ціни в один клік.</p>
     <a href="#app" class="btn-primary">Створити меню безкоштовно →</a>
-    <p class="hero-note">🇺🇦 Зроблено в Україні · Меню без підписки · Платиш лише за 3D-підставку з QR-кодом</p>
+    <p class="hero-note">Платиш лише за 3D-підставку з QR-кодом і твоїм логотипом</p>
   </section>
 
-  <section class="steps">
+  <section class="section">
     <h2>Як це працює</h2>
+    <p class="section-sub">Три кроки — і у тебе сучасне меню</p>
     <div class="steps-grid">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Створи меню</h3>
-        <p>Заповни назву, категорії, позиції та ціни. Це займе 5 хвилин. Меню одразу доступне.</p>
+      <div class="step"><div class="step-num">1</div><h3>Створи меню</h3><p>Заповни назву, категорії, позиції та ціни. Це займе 5 хвилин.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Замов підставку</h3><p>3D-підставка з QR-кодом і логотипом. Доставка Новою Поштою.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Гості сканують</h3><p>Гість сканує QR на столику — відкривається актуальне меню.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3 стилі меню — обери свій</h2>
+    <p class="section-sub">Кожен створено за референсами найкращих закладів світу</p>
+    <div class="theme-showcase">
+      <div class="showcase-card">
+        <div class="showcase-preview sc-editorial">
+          <div class="sc-cat">Кава</div>
+          <div class="sc-item"><span class="sc-name">Лате</span><span class="sc-price">75 ₴</span></div>
+          <div class="sc-item"><span class="sc-name">Капучино</span><span class="sc-price">70 ₴</span></div>
+        </div>
+        <div class="showcase-body">
+          <h3>Editorial</h3>
+          <p>Для спешелті-кав'ярень. Референс: Blue Bottle Coffee, Kinfolk.</p>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Замов підставку</h3>
-        <p>3D-підставка з QR-кодом і логотипом. Доставка Новою Поштою. Один раз — і назавжди.</p>
+      <div class="showcase-card">
+        <div class="showcase-preview sc-modern">
+          <div class="sc-cat">Coffee</div>
+          <div class="sc-item"><span class="sc-name">Latte</span><span class="sc-price">75 ₴</span></div>
+          <div class="sc-item"><span class="sc-name">Cappuccino</span><span class="sc-price">70 ₴</span></div>
+        </div>
+        <div class="showcase-body">
+          <h3>Modern</h3>
+          <p>Для сучасних кафе. Референс: Apple, Stripe, Square.</p>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Гості сканують</h3>
-        <p>Гість сканує QR на столику — відкривається актуальне меню. Жодних паперових передруків.</p>
+      <div class="showcase-card">
+        <div class="showcase-preview sc-dark">
+          <div class="sc-cat">Кава</div>
+          <div class="sc-item"><span class="sc-name">Лате</span><span class="sc-price">75 ₴</span></div>
+          <div class="sc-item"><span class="sc-name">Капучино</span><span class="sc-price">70 ₴</span></div>
+        </div>
+        <div class="showcase-body">
+          <h3>Dark</h3>
+          <p>Для барів та вечірніх закладів. Референс: Spotify, wine bars.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="cta">
-    <h2>Спробуй демо</h2>
-    <p>Подивись, як виглядає готове меню для гостя.</p>
+    <h2>Подивись, як виглядає</h2>
+    <p>Демо-меню з трьома стилями — обери будь-який і побачиш, як це працює.</p>
     <a href="#menu" class="btn-secondary">Відкрити демо-меню</a>
   </section>
 
   <footer>QRStand © 2026 · Меню безкоштовно назавжди · Підставки від 300 ₴ · Зроблено в Україні 🇺🇦</footer>
 </div>
 
+<!-- ADMIN -->
 <div id="view-app" class="view">
   <nav class="topnav">
     <div class="logo">QRStand · Кабінет</div>
-    <div class="navlinks">
-      <a href="#menu">👁 Подивитись як гість</a>
-      <a href="#landing">← На головну</a>
-    </div>
+    <div class="navlinks"><a href="#menu">👁 Як бачить гість</a><a href="#landing">← На головну</a></div>
   </nav>
-
   <div class="app-layout">
     <aside class="sidebar">
       <h2 id="sidebar-cafe-name">Кав'ярня</h2>
       <button class="sidebar-btn active" onclick="showSection('menu')">📋 Меню</button>
       <button class="sidebar-btn" onclick="showSection('cafe')">☕ Про заклад</button>
+      <button class="sidebar-btn" onclick="showSection('design')">🎨 Дизайн</button>
       <button class="sidebar-btn" onclick="showSection('order')">🛒 Замовити підставки</button>
     </aside>
-
     <main class="main-panel">
-      <div id="section-menu" class="section active">
+      <div id="panel-menu" class="panel-section active">
         <h3>Редактор меню</h3>
         <p style="color:var(--muted);margin-bottom:20px;font-size:.95rem">Оновлюй ціни та позиції в будь-який момент. Зміни одразу видно гостям за QR.</p>
         <div id="categories-list"></div>
         <button class="btn-secondary" onclick="addCategory()">+ Додати категорію</button>
       </div>
 
-      <div id="section-cafe" class="section">
+      <div id="panel-cafe" class="panel-section">
         <h3>Про заклад</h3>
         <label>Назва</label>
-        <input id="cafe-name-input" type="text" placeholder="Кав'ярня Ранок" onchange="updateCafe('name',this.value)">
-        <label>Підзаголовок (показується під назвою в меню)</label>
-        <input id="cafe-tagline-input" type="text" placeholder="Свіжа кава та десерти щодня" onchange="updateCafe('tagline',this.value)">
+        <input id="cafe-name-input" onchange="updateCafe('name',this.value)">
+        <label>Підзаголовок</label>
+        <input id="cafe-tagline-input" onchange="updateCafe('tagline',this.value)">
         <label>Адреса</label>
-        <input id="cafe-address-input" type="text" placeholder="Львів, вул. Руська 5" onchange="updateCafe('address',this.value)">
+        <input id="cafe-address-input" onchange="updateCafe('address',this.value)">
         <label>Instagram (без @)</label>
-        <input id="cafe-instagram-input" type="text" placeholder="ranok.cafe" onchange="updateCafe('instagram',this.value)">
+        <input id="cafe-instagram-input" onchange="updateCafe('instagram',this.value)">
         <label>Телефон</label>
-        <input id="cafe-phone-input" type="text" placeholder="+380 67 123 45 67" onchange="updateCafe('phone',this.value)">
-        <label>Логотип (PNG, SVG, JPG — до 1 МБ)</label>
+        <input id="cafe-phone-input" onchange="updateCafe('phone',this.value)">
+        <label>Логотип</label>
         <input type="file" accept="image/*" onchange="uploadLogo(event)">
         <div id="logo-preview" style="margin-top:12px"></div>
       </div>
 
-      <div id="section-order" class="section">
+      <div id="panel-design" class="panel-section">
+        <h3>Дизайн меню</h3>
+        <p style="color:var(--muted);margin-bottom:16px;font-size:.95rem">Обери стиль, який побачать гості за QR-кодом. Можеш змінити в будь-який момент.</p>
+        <div id="theme-picker" class="theme-picker"></div>
+      </div>
+
+      <div id="panel-order" class="panel-section">
         <h3>Замовити 3D-підставки</h3>
-        <p style="color:var(--muted);margin-bottom:20px;font-size:.95rem">Меню безкоштовне назавжди. Щоб гості могли сканувати QR — потрібна фізична підставка. Друкуємо на 3D-принтері з вашим логотипом.</p>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:.95rem">Меню безкоштовне назавжди. Щоб гості могли сканувати QR — потрібна фізична підставка з твоїм логотипом.</p>
         <label>Скільки підставок?</label>
         <div class="order-options">
           <button class="order-option" data-qty="1" onclick="selectQty(1,300)">1 шт<br><strong>300 ₴</strong></button>
           <button class="order-option" data-qty="3" onclick="selectQty(3,850)">3 шт<br><strong>850 ₴</strong></button>
           <button class="order-option" data-qty="5" onclick="selectQty(5,1300)">5 шт<br><strong>1 300 ₴</strong></button>
           <button class="order-option" data-qty="10" onclick="selectQty(10,2500)">10 шт<br><strong>2 500 ₴</strong></button>
-          <button class="order-option" data-qty="20" onclick="selectQty(20,4500)">20 шт<br><strong>4 500 ₴</strong></button>
         </div>
         <div id="order-form" style="display:none">
-          <label>Адреса Нової Пошти (місто + відділення)</label>
-          <input id="order-address" type="text" placeholder="Львів, відділення №12">
+          <label>Адреса Нової Пошти</label>
+          <input id="order-address" placeholder="Львів, відділення №12">
           <label>Ваше ім'я</label>
-          <input id="order-name" type="text" placeholder="Іван Петренко">
+          <input id="order-name" placeholder="Іван Петренко">
           <label>Телефон</label>
           <input id="order-phone" type="tel" placeholder="+380 67 123 45 67">
-          <p style="font-size:.85rem;color:var(--muted);margin-top:14px">Оплата: накладений платіж Нової Пошти — платите при отриманні. Друк 3-5 днів. Після відправки надішлемо ТТН у Telegram.</p>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:14px">Оплата: накладений платіж Нової Пошти. Друк 3-5 днів.</p>
           <p style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-top:16px">До сплати: <span id="order-total">0</span> ₴</p>
           <button class="btn-primary" onclick="submitOrder()" style="margin-top:16px;width:100%">Оформити замовлення</button>
         </div>
@@ -208,13 +339,11 @@ input:focus,textarea:focus{border-color:var(--accent)}
   </div>
 </div>
 
+<!-- GUEST MENU -->
 <div id="view-menu" class="view">
   <nav class="topnav">
     <div class="logo">QRStand · Гостьове меню</div>
-    <div class="navlinks">
-      <a href="#landing">← На головну</a>
-      <a href="#app">Кабінет</a>
-    </div>
+    <div class="navlinks"><a href="#landing">← На головну</a><a href="#app">Кабінет</a></div>
   </nav>
   <div class="menu-header">
     <div class="menu-logo" id="menu-logo">☕</div>
@@ -227,12 +356,17 @@ input:focus,textarea:focus{border-color:var(--accent)}
 
 <script>
 const STATE_KEY='qrstand_v1';
+const THEMES=[
+  {id:'editorial',name:'Editorial',desc:'Для спешелті-кав\'ярень',bg:'#faf8f3',fg:'#1a1a1a',accent:'#8b4513',font:'Georgia, serif',weight:400,style:'italic'},
+  {id:'modern',name:'Modern',desc:'Для сучасних кафе',bg:'#ffffff',fg:'#000000',accent:'#000000',font:'-apple-system, sans-serif',weight:700,style:'normal'},
+  {id:'dark',name:'Dark',desc:'Для барів та вечірніх закладів',bg:'#0a0a0a',fg:'#f5f5f5',accent:'#d4af37',font:'Georgia, serif',weight:400,style:'italic'}
+];
 let state;
 let selectedQty=0, selectedPrice=0;
 
 function defaultState(){
   return{
-    cafe:{name:"Кав'ярня Ранок",tagline:"Свіжа кава та десерти щодня",address:"Львів, вул. Руська 5",instagram:"ranok.cafe",phone:"+380 67 123 45 67",logo:null},
+    cafe:{name:"Кав'ярня Ранок",tagline:"Свіжа кава та десерти щодня",address:"Львів, вул. Руська 5",instagram:"ranok.cafe",phone:"+380 67 123 45 67",logo:null,theme:'editorial'},
     menu:{categories:[
       {id:'cat1',name:'Кава',items:[
         {id:'i1',name:'Американо',desc:'Еспресо + гаряча вода',price:55},
@@ -244,11 +378,10 @@ function defaultState(){
         {id:'i5',name:'Чізкейк Нью-Йорк',desc:'Ніжний, з ягідним соусом',price:95}
       ]}
     ]},
-    published:false,
-    order:null
+    published:false,order:null
   };
 }
-function loadState(){try{const r=localStorage.getItem(STATE_KEY);if(r)return JSON.parse(r)}catch(e){}return defaultState()}
+function loadState(){try{const r=localStorage.getItem(STATE_KEY);if(r){const s=JSON.parse(r);if(!s.cafe.theme)s.cafe.theme='editorial';return s}}catch(e){}return defaultState()}
 function saveState(){localStorage.setItem(STATE_KEY,JSON.stringify(state))}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 
@@ -256,7 +389,7 @@ function route(){
   const h=window.location.hash||'#landing';
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   if(h==='#app'){document.getElementById('view-app').classList.add('active');renderApp()}
-  else if(h==='#menu'){document.getElementById('view-menu').classList.add('active');renderMenu()}
+  else if(h==='#menu'){renderMenu()}
   else{document.getElementById('view-landing').classList.add('active')}
   window.scrollTo(0,0);
 }
@@ -272,18 +405,19 @@ function renderApp(){
   document.getElementById('cafe-phone-input').value=state.cafe.phone||'';
   renderLogoPreview();
   renderCategories();
+  renderThemePicker();
 }
 
 function showSection(name){
   document.querySelectorAll('.sidebar-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.panel-section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.sidebar-btn').forEach(b=>{if(b.getAttribute('onclick').includes("'"+name+"'"))b.classList.add('active')});
-  document.getElementById('section-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
 }
 
 function renderCategories(){
   const c=document.getElementById('categories-list');
-  if(!state.menu.categories.length){c.innerHTML='<p style="color:var(--muted);padding:20px;text-align:center">Категорій ще немає. Додайте першу.</p>';return}
+  if(!state.menu.categories.length){c.innerHTML='<p style="color:var(--muted);padding:20px;text-align:center">Категорій ще немає.</p>';return}
   c.innerHTML=state.menu.categories.map(cat=>`
     <div class="category">
       <div class="category-head">
@@ -311,95 +445,46 @@ function renderCategories(){
   `).join('');
 }
 
-function addCategory(){
-  const n=prompt('Назва категорії (наприклад: Кава, Чай, Десерти):');
-  if(!n||!n.trim())return;
-  state.menu.categories.push({id:'cat_'+Date.now(),name:n.trim(),items:[]});
-  saveState();renderCategories();
-}
-function editCategory(id){
-  const c=state.menu.categories.find(x=>x.id===id);if(!c)return;
-  const n=prompt('Нова назва:',c.name);if(!n||!n.trim())return;
-  c.name=n.trim();saveState();renderCategories();
-}
-function deleteCategory(id){
-  const c=state.menu.categories.find(x=>x.id===id);if(!c)return;
-  if(!confirm('Видалити категорію "'+c.name+'" і всі її позиції?'))return;
-  state.menu.categories=state.menu.categories.filter(x=>x.id!==id);
-  saveState();renderCategories();
-}
+function addCategory(){const n=prompt('Назва категорії:');if(!n||!n.trim())return;state.menu.categories.push({id:'cat_'+Date.now(),name:n.trim(),items:[]});saveState();renderCategories()}
+function editCategory(id){const c=state.menu.categories.find(x=>x.id===id);if(!c)return;const n=prompt('Нова назва:',c.name);if(!n||!n.trim())return;c.name=n.trim();saveState();renderCategories()}
+function deleteCategory(id){const c=state.menu.categories.find(x=>x.id===id);if(!c)return;if(!confirm('Видалити "'+c.name+'"?'))return;state.menu.categories=state.menu.categories.filter(x=>x.id!==id);saveState();renderCategories()}
+function addItem(catId){const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;const n=prompt('Назва позиції:');if(!n||!n.trim())return;const p=prompt('Ціна (грн):','50');if(!p||isNaN(parseFloat(p)))return;const d=prompt('Опис (Enter — пропустити):','')||'';c.items.push({id:'i_'+Date.now(),name:n.trim(),desc:d.trim(),price:parseFloat(p)});saveState();renderCategories()}
+function editItem(catId,itemId){const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;const it=c.items.find(x=>x.id===itemId);if(!it)return;const n=prompt('Назва:',it.name);if(!n||!n.trim())return;const p=prompt('Ціна:',it.price);if(!p||isNaN(parseFloat(p)))return;const d=prompt('Опис:',it.desc||'')||'';it.name=n.trim();it.price=parseFloat(p);it.desc=d.trim();saveState();renderCategories()}
+function deleteItem(catId,itemId){const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;if(!confirm('Видалити?'))return;c.items=c.items.filter(x=>x.id!==itemId);saveState();renderCategories()}
 
-function addItem(catId){
-  const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;
-  const n=prompt('Назва позиції:');if(!n||!n.trim())return;
-  const p=prompt('Ціна (грн):','50');if(!p||isNaN(parseFloat(p)))return;
-  const d=prompt('Опис (не обов\'язково, Enter щоб пропустити):','')||'';
-  c.items.push({id:'i_'+Date.now(),name:n.trim(),desc:d.trim(),price:parseFloat(p)});
-  saveState();renderCategories();
-}
-function editItem(catId,itemId){
-  const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;
-  const it=c.items.find(x=>x.id===itemId);if(!it)return;
-  const n=prompt('Назва:',it.name);if(!n||!n.trim())return;
-  const p=prompt('Ціна:',it.price);if(!p||isNaN(parseFloat(p)))return;
-  const d=prompt('Опис:',it.desc||'')||'';
-  it.name=n.trim();it.price=parseFloat(p);it.desc=d.trim();
-  saveState();renderCategories();
-}
-function deleteItem(catId,itemId){
-  const c=state.menu.categories.find(x=>x.id===catId);if(!c)return;
-  if(!confirm('Видалити позицію?'))return;
-  c.items=c.items.filter(x=>x.id!==itemId);
-  saveState();renderCategories();
-}
-
-function updateCafe(k,v){
-  state.cafe[k]=v;saveState();
-  if(k==='name')document.getElementById('sidebar-cafe-name').textContent=v||"Кав'ярня";
-}
-function uploadLogo(e){
-  const f=e.target.files[0];if(!f)return;
-  if(f.size>1024*1024){alert('Файл завеликий. Максимум 1 МБ.');return}
-  const r=new FileReader();
-  r.onload=ev=>{state.cafe.logo=ev.target.result;saveState();renderLogoPreview()};
-  r.readAsDataURL(f);
-}
-function renderLogoPreview(){
-  const b=document.getElementById('logo-preview');
-  if(state.cafe.logo){
-    b.innerHTML='<img src="'+state.cafe.logo+'" style="max-width:180px;max-height:180px;border-radius:12px;border:1px solid var(--border);padding:8px;background:#fff"> <button class="btn-secondary" onclick="removeLogo()" style="margin-left:12px;font-size:.85rem">Видалити</button>';
-  }else{
-    b.innerHTML='<p style="color:var(--muted);font-size:.85rem">Логотип не завантажено. Він буде показаний у меню та на підставці.</p>';
-  }
-}
+function updateCafe(k,v){state.cafe[k]=v;saveState();if(k==='name')document.getElementById('sidebar-cafe-name').textContent=v||"Кав'ярня"}
+function uploadLogo(e){const f=e.target.files[0];if(!f)return;if(f.size>1024*1024){alert('Максимум 1 МБ');return}const r=new FileReader();r.onload=ev=>{state.cafe.logo=ev.target.result;saveState();renderLogoPreview()};r.readAsDataURL(f)}
+function renderLogoPreview(){const b=document.getElementById('logo-preview');if(state.cafe.logo){b.innerHTML='<img src="'+state.cafe.logo+'" style="max-width:180px;max-height:180px;border-radius:12px;border:1px solid var(--border);padding:8px;background:#fff"> <button class="btn-secondary" onclick="removeLogo()" style="margin-left:12px;font-size:.85rem">Видалити</button>'}else{b.innerHTML='<p style="color:var(--muted);font-size:.85rem">Логотип не завантажено</p>'}}
 function removeLogo(){state.cafe.logo=null;saveState();renderLogoPreview()}
 
-function selectQty(q,p){
-  selectedQty=q;selectedPrice=p;
-  document.querySelectorAll('.order-option').forEach(b=>b.classList.remove('selected'));
-  document.querySelector('.order-option[data-qty="'+q+'"]').classList.add('selected');
-  document.getElementById('order-form').style.display='block';
-  document.getElementById('order-total').textContent=p;
+function renderThemePicker(){
+  const cur=state.cafe.theme||'editorial';
+  document.getElementById('theme-picker').innerHTML=THEMES.map(t=>`
+    <button class="theme-option ${t.id===cur?'selected':''}" onclick="setTheme('${t.id}')">
+      <div class="theme-thumb" style="background:${t.bg}">
+        <div class="tt-name" style="color:${t.fg};font-family:${t.font};font-weight:${t.weight};font-style:${t.style}">Aa</div>
+        <div class="tt-price" style="color:${t.accent};font-family:${t.font}">75 ₴</div>
+      </div>
+      <div class="theme-name">${t.name}</div>
+      <div class="theme-desc">${t.desc}</div>
+    </button>
+  `).join('');
 }
-function submitOrder(){
-  const a=document.getElementById('order-address').value.trim();
-  const n=document.getElementById('order-name').value.trim();
-  const ph=document.getElementById('order-phone').value.trim();
-  if(!a||!n||!ph){alert('Заповніть усі поля');return}
-  state.order={id:'order_'+Date.now(),qty:selectedQty,price:selectedPrice,address:a,name:n,phone:ph,cafe:state.cafe,menu:state.menu,date:new Date().toISOString(),status:'pending'};
-  state.published=true;
-  saveState();
-  alert('✅ Замовлення прийнято!\n\n'+selectedQty+' підставок × '+selectedPrice+' грн\nАдреса: '+a+'\n\nМеню вже опубліковано. Перевірте, як його бачить гість.');
-  window.location.hash='#menu';
-}
+function setTheme(t){state.cafe.theme=t;saveState();renderThemePicker();alert('✅ Стиль змінено. Подивись як бачить гість — натисни "Як бачить гість" зверху.')}
+
+function selectQty(q,p){selectedQty=q;selectedPrice=p;document.querySelectorAll('.order-option').forEach(b=>b.classList.remove('selected'));document.querySelector('.order-option[data-qty="'+q+'"]').classList.add('selected');document.getElementById('order-form').style.display='block';document.getElementById('order-total').textContent=p}
+function submitOrder(){const a=document.getElementById('order-address').value.trim();const n=document.getElementById('order-name').value.trim();const ph=document.getElementById('order-phone').value.trim();if(!a||!n||!ph){alert('Заповніть усі поля');return}state.order={id:'order_'+Date.now(),qty:selectedQty,price:selectedPrice,address:a,name:n,phone:ph,cafe:state.cafe,menu:state.menu,date:new Date().toISOString(),status:'pending'};state.published=true;saveState();alert('✅ Замовлення прийнято! '+selectedQty+' підставок × '+selectedPrice+' грн\nАдреса: '+a);window.location.hash='#menu'}
 
 function renderMenu(){
+  const theme=state.cafe.theme||'editorial';
+  const mv=document.getElementById('view-menu');
+  mv.className='view active theme-'+theme;
   document.getElementById('menu-title').textContent=state.cafe.name||'Меню';
   document.getElementById('menu-subtitle').textContent=state.cafe.tagline||'';
   const le=document.getElementById('menu-logo');
   if(state.cafe.logo){le.innerHTML='<img src="'+state.cafe.logo+'" alt="logo">'}else{le.textContent='☕'}
   const body=document.getElementById('menu-body');
-  if(!state.menu.categories.length){body.innerHTML='<p style="text-align:center;color:#6b6b66;padding:40px 20px">Меню ще не заповнено.</p>'}
+  if(!state.menu.categories.length){body.innerHTML='<p style="text-align:center;padding:40px 20px;opacity:.5">Меню ще не заповнено.</p>'}
   else{body.innerHTML=state.menu.categories.map(cat=>`
     <div class="menu-category-title">${esc(cat.name)}</div>
     ${cat.items.map(it=>`
