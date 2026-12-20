@@ -221,6 +221,87 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(
   .section{margin:50px auto}
 }
 </style>
+
+<style id="mobile-fix">
+@media (max-width: 640px) {
+  .topnav {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .brand-link {
+    font-size: 1rem !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+  }
+  .brand-logo {
+    height: 30px !important;
+    width: 30px !important;
+    padding: 2px !important;
+    flex-shrink: 0 !important;
+  }
+  .brand-link span {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .nav-buttons {
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  .nav-btn {
+    padding: 7px 10px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+  }
+  /* Прибираємо дублюючу кнопку Головна на телефоні (логотип веде туди ж) */
+  .nav-btn-ghost:first-child {
+    display: none !important;
+  }
+  /* Кабінет: горизонтальні таби замість величезного сайдбару */
+  .app-layout {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .sidebar {
+    position: static !important;
+    padding: 10px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+    scrollbar-width: none !important;
+  }
+  .sidebar::-webkit-scrollbar { display: none !important; }
+  .sidebar h2 { display: none !important; }
+  .sidebar-btn {
+    width: auto !important;
+    margin-bottom: 0 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+  }
+  .main-panel {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+  .panel-section h3 {
+    font-size: 1.15rem !important;
+    margin-bottom: 14px !important;
+  }
+  .item-row {
+    flex-wrap: wrap !important;
+  }
+  .item-actions {
+    margin-left: auto !important;
+  }
+}
+</style>
 </head>
 <body>
 
