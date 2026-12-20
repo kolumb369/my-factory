@@ -9,7 +9,7 @@
 <meta property="og:description" content="Безкоштовне QR-меню + 3D-підставка з твоїм логотипом. Меню без підписки назавжди.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kolumb369.github.io/my-factory/qrstand/">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2720%27 fill=%27%230a0e1a%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2760%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%2338bdf8%27 font-family=%27Arial%27%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{--bg:#0a0e1a;--bg2:#0f172a;--panel:#131c2e;--border:#1e3152;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#2563eb;--green:#22c55e;--amber:#f59e0b;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -187,14 +187,21 @@ footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:.85rem;b
   --m-desc-style:italic;
 }
 #view-menu.theme-dark .menu-header p{text-transform:uppercase;letter-spacing:4px;color:#d4af37;font-weight:500;margin-top:12px}
+.logo-img{height:36px;width:auto;border-radius:8px;vertical-align:middle;margin-right:8px}
+.brand-logo{height:36px;width:auto;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px}
+#view-menu.theme-dark .brand-logo,#view-menu.theme-dark .logo-img{background:#fff;padding:2px;border-radius:8px}
 </style>
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:image" content="https://kolumb369.github.io/my-factory/qrstand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 </head>
 <body>
 
 <!-- LANDING -->
 <div id="view-landing" class="view active">
   <nav class="topnav">
-    <div class="logo">QRStand</div>
+    <div class="logo"><img src="logo-icon.png" class="logo-img" alt="QRStand"><img src="logo-icon.png" class="brand-logo" alt="QRStand"><span>QRStand</span></div>
     <div class="navlinks"><a href="#app">Кабінет</a><a href="#menu">Демо-меню</a></div>
   </nav>
   <section class="hero">
