@@ -72,5 +72,15 @@
     "affiliate_usd": 0.0,
     "total_usd": 0.0,
     "note": "Оновлюй вручну"
+  },
+  "products": {
+    "qrstand": {
+      "name": "QRStand",
+      "url": "https://kolumb369.github.io/my-factory/qrstand/",
+      "telegram_bot": "@qrstand_bot",
+      "description": "Безкоштовне QR-меню + 3D-підставка з QR-кодом для кав'ярень",
+      "status": "mvp",
+      "launched": "2026-12-20"
+    }
   }
 }
